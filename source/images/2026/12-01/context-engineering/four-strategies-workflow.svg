@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1010" viewBox="0 0 1280 1010" role="img" aria-labelledby="title desc">
+  <title id="title">上下文工程四大核心策略协作工作流</title>
+  <desc id="desc">展示写入、选择、压缩、隔离四大核心策略如何协同服务于模型上下文窗口，并强调反馈回写闭环与防范边界泄漏的安全底线。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbfdff"/>
+      <stop offset="100%" stop-color="#edf4fb"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#62809c" stroke-width="1.8"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#3b78b8" stroke-width="1.8"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="1010" rx="26" fill="url(#bg)"/>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <!-- Header -->
+    <text x="64" y="72" fill="#193750" font-size="36" font-weight="700">四大核心策略：写入、选择、压缩与隔离</text>
+    <text x="64" y="114" fill="#5e7a93" font-size="21">四类策略首尾协作构成动态闭环，持续向模型输送“最小高信号 Token 集合”。</text>
+
+    <!-- Row 1 Left: 01 Write -->
+    <rect x="64" y="154" width="544" height="252" rx="20" fill="#edf5ff" stroke="#427cc1" stroke-opacity="0.3"/>
+    <text x="96" y="196" fill="#326cb2" font-size="18" font-weight="700">01 · WRITE</text>
+    <text x="96" y="236" fill="#1d3b56" font-size="29" font-weight="700">写入策略（外置持久化）</text>
+    <text x="96" y="272" fill="#3b5f82" font-size="19" font-weight="600">核心问题：窗口装不下时，如何长期保存信息？</text>
+    <text x="96" y="308" fill="#4f6d88" font-size="18">• 将知识、用户偏好与中间草稿写入外部存储</text>
+    <text x="96" y="338" fill="#4f6d88" font-size="18">• 常见手段：知识库、向量库、状态文件与长期记忆</text>
+    <text x="96" y="376" fill="#647f98" font-size="17">典型场景：企业知识库建设、跨会话记忆与长任务备忘</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <path d="M614 280 H660" fill="none" stroke="#62809c" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <!-- Row 1 Right: 02 Select -->
+    <rect x="672" y="154" width="544" height="252" rx="20" fill="#edf8f4" stroke="#288d79" stroke-opacity="0.3"/>
+    <text x="704" y="196" fill="#23806d" font-size="18" font-weight="700">02 · SELECT</text>
+    <text x="704" y="236" fill="#1d3b56" font-size="29" font-weight="700">选择策略（按需精准召回）</text>
+    <text x="704" y="272" fill="#286e60" font-size="19" font-weight="600">核心问题：如何从海量外存中只取当前最相关内容？</text>
+    <text x="704" y="308" fill="#476c65" font-size="18">• 动态拉取所需证据、记忆与工具，避免全量灌入</text>
+    <text x="704" y="338" fill="#476c65" font-size="18">• 常见手段：语义/关键词混合检索、重排序与动态路由</text>
+    <text x="704" y="376" fill="#5e7f78" font-size="17">典型场景：RAG 知识问答、代码库检索、动态工具加载</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <path d="M944 412 V488" fill="none" stroke="#62809c" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <!-- Row 2 Right: 03 Compress -->
+    <rect x="672" y="500" width="544" height="252" rx="20" fill="#fff5e9" stroke="#c07f34" stroke-opacity="0.3"/>
+    <text x="704" y="542" fill="#a86d26" font-size="18" font-weight="700">03 · COMPRESS</text>
+    <text x="704" y="582" fill="#1d3b56" font-size="29" font-weight="700">压缩策略（提升信息密度）</text>
+    <text x="704" y="618" fill="#8f5b1e" font-size="19" font-weight="600">核心问题：入选内容仍过长时，如何压缩冗余？</text>
+    <text x="704" y="654" fill="#6b5640" font-size="18">• 保留关键决策、精确标识与证据，去除噪声和冗长日志</text>
+    <text x="704" y="684" fill="#6b5640" font-size="18">• 常见手段：结构化摘要、关键事实提取、旧工具结果清理</text>
+    <text x="704" y="722" fill="#816b55" font-size="17">典型场景：多轮长对话压缩、成本控制与长文档提炼</text>
+
+    <!-- Arrow 3 -> 4 (Right to Left) -->
+    <path d="M666 626 H620" fill="none" stroke="#62809c" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <!-- Row 2 Left: 04 Isolate -->
+    <rect x="64" y="500" width="544" height="252" rx="20" fill="#f3f0ff" stroke="#6b57c8" stroke-opacity="0.3"/>
+    <text x="96" y="542" fill="#5e49b8" font-size="18" font-weight="700">04 · ISOLATE</text>
+    <text x="96" y="582" fill="#1d3b56" font-size="29" font-weight="700">隔离策略（结构与作用域边界）</text>
+    <text x="96" y="618" fill="#5240a3" font-size="19" font-weight="600">核心问题：如何组织不同来源信息并防止相互污染？</text>
+    <text x="96" y="654" fill="#574e78" font-size="18">• 在单窗口内用标签分层，在多任务间用独立上下文隔离</text>
+    <text x="96" y="684" fill="#574e78" font-size="18">• 常见手段：XML/分层标记、沙箱状态、子智能体分工</text>
+    <text x="96" y="722" fill="#6d648c" font-size="17">典型场景：复杂指令系统、多智能体协同与多租户隔离</text>
+
+    <!-- Feedback Loop Arrow: 04 -> 01 (clean unobstructed arrow + pill to the right) -->
+    <path d="M220 494 V418" fill="none" stroke="#3b78b8" stroke-width="2.6" stroke-dasharray="6 5" marker-end="url(#arrowBlue)"/>
+    <rect x="242" y="438" width="318" height="32" rx="16" fill="#e8f1fc" stroke="#a6c6eb"/>
+    <text x="401" y="459" text-anchor="middle" fill="#295d94" font-size="15" font-weight="600">迭代闭环：新结论写回 / 信息不足重检</text>
+
+    <!-- Down Arrow to LLM Execution + Safety Guardrail -->
+    <path d="M336 758 V798" fill="none" stroke="#62809c" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <!-- Bottom Execution + Boundary Guardrail Panel -->
+    <rect x="64" y="812" width="1152" height="148" rx="18" fill="#fceff1" stroke="#e4bfc6"/>
+    <text x="96" y="854" fill="#9f2a3d" font-size="22" font-weight="700">关键工程底线：防范四层流转中的“边界泄漏”</text>
+    <text x="96" y="892" fill="#5f3b43" font-size="19">• 写入的外存、选择的检索片段、压缩后的摘要，都可能夹带看似“指令”的不可信文本。</text>
+    <text x="96" y="926" fill="#5f3b43" font-size="19">• 流转中须保留来源、权限、时间戳与可信等级；进入窗口后明确标记为“数据”而非“系统指令”。</text>
+  </g>
+</svg>

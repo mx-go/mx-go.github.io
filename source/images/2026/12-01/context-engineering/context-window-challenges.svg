@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" viewBox="0 0 1280 960" role="img" aria-labelledby="title desc">
+  <title id="title">上下文窗口结构与长上下文挑战</title>
+  <desc id="desc">上半部分展示上下文窗口如何同时承载输入序列与生成输出，并区分声称长度与有效长度；下半部分对比长上下文的中段迷失、上下文腐烂与计算成本三大挑战。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbfdff"/>
+      <stop offset="100%" stop-color="#edf4fb"/>
+    </linearGradient>
+    <linearGradient id="uCurveFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="960" rx="26" fill="url(#bg)"/>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <!-- Header -->
+    <text x="64" y="72" fill="#193750" font-size="36" font-weight="700">上下文窗口结构与长上下文挑战</text>
+    <text x="64" y="114" fill="#5e7a93" font-size="21">上下文窗口是模型一次可处理的最大 Token 序列上限，需同时规划输入、输出与有效利用率。</text>
+
+    <!-- Top Panel: Context Window Anatomy -->
+    <rect x="64" y="148" width="1152" height="304" rx="20" fill="#ffffff" stroke="#cddceb" stroke-width="1.5"/>
+    <text x="96" y="190" fill="#1e3d59" font-size="24" font-weight="700">上下文窗口（模型的“工作记忆”上限）</text>
+    <text x="96" y="220" fill="#5c7890" font-size="18">总容量 = 输入 Token（提示词 + 对话历史 + 检索文档 + 工具定义）+ 模型生成的输出 Token</text>
+
+    <!-- Segmented Bar -->
+    <rect x="96" y="246" width="1088" height="72" rx="14" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <!-- Segment 1: System + Tools -->
+    <rect x="102" y="252" width="210" height="60" rx="10" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="207" y="288" text-anchor="middle" fill="#1e40af" font-size="18" font-weight="600">系统指令与工具</text>
+    <!-- Segment 2: RAG & Examples -->
+    <rect x="318" y="252" width="290" height="60" rx="10" fill="#d1fae5" stroke="#34d399"/>
+    <text x="463" y="288" text-anchor="middle" fill="#065f46" font-size="18" font-weight="600">检索知识与示例样本</text>
+    <!-- Segment 3: History & User Input -->
+    <rect x="614" y="252" width="276" height="60" rx="10" fill="#ffedd5" stroke="#fb923c"/>
+    <text x="752" y="288" text-anchor="middle" fill="#9a3412" font-size="18" font-weight="600">对话历史与当前输入</text>
+    <!-- Segment 4: Output Space -->
+    <rect x="896" y="252" width="282" height="60" rx="10" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="1037" y="288" text-anchor="middle" fill="#5b21b6" font-size="18" font-weight="600">模型生成输出空间</text>
+
+    <!-- Quality vs Length Bar -->
+    <rect x="96" y="344" width="1088" height="82" rx="14" fill="#f6f9fd" stroke="#d5e2f0"/>
+    <!-- Effective length indicator -->
+    <rect x="114" y="362" width="580" height="22" rx="11" fill="#3b82f6" fill-opacity="0.22" stroke="#3b82f6"/>
+    <text x="404" y="378" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="700">高信噪比有效区间（筛选清晰、稳定利用）</text>
+    <!-- Degradation zone -->
+    <rect x="702" y="362" width="464" height="22" rx="11" fill="#fee2e2" stroke="#f87171" stroke-dasharray="5 4"/>
+    <text x="934" y="378" text-anchor="middle" fill="#b91c1c" font-size="14" font-weight="700">冗长过载区间（未达上限即可能退化）</text>
+    <text x="114" y="412" fill="#4f6c86" font-size="17">衡量有效利用不能只看单针“大海捞针”（NIAH），应结合多针、聚合、多跳与干扰证据评测（如 RULER、LongBench）。</text>
+
+    <!-- Bottom Section Title -->
+    <text x="64" y="502" fill="#193750" font-size="25" font-weight="700">窗口扩大后的核心工程挑战</text>
+
+    <!-- Card 1: Lost in the Middle -->
+    <rect x="64" y="524" width="364" height="376" rx="20" fill="#edf5ff" stroke="#427cc1" stroke-opacity="0.28"/>
+    <text x="92" y="566" fill="#2d66a8" font-size="17" font-weight="700">CHALLENGE 01</text>
+    <text x="92" y="602" fill="#1c3b57" font-size="24" font-weight="700">中段迷失（位置偏置）</text>
+
+    <!-- Mini U-Curve Plot -->
+    <rect x="92" y="622" width="308" height="134" rx="12" fill="#ffffff" stroke="#c6dcf4"/>
+    <line x1="114" y1="718" x2="380" y2="718" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="M124 640 Q 186 710 248 710 Q 310 710 372 644 L 372 718 L 124 718 Z" fill="url(#uCurveFill)"/>
+    <path d="M124 640 Q 186 710 248 710 Q 310 710 372 644" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+    <circle cx="124" cy="640" r="5" fill="#2563eb"/>
+    <circle cx="248" cy="710" r="5" fill="#dc2626"/>
+    <circle cx="372" cy="644" r="5" fill="#2563eb"/>
+    <text x="116" y="742" fill="#475569" font-size="14">开头（高）</text>
+    <text x="248" y="742" text-anchor="middle" fill="#b91c1c" font-size="14" font-weight="600">中段（易弱化）</text>
+    <text x="380" y="742" text-anchor="end" fill="#475569" font-size="14">结尾（高）</text>
+
+    <text x="92" y="786" fill="#3a5670" font-size="17">关键证据落在长文本中段时，</text>
+    <text x="92" y="814" fill="#3a5670" font-size="17">更容易被遗漏或弱化。</text>
+    <text x="92" y="852" fill="#52718f" font-size="16">应对：高优先级信息前置/后置、</text>
+    <text x="92" y="876" fill="#52718f" font-size="16">清晰分段与精准检索重排。</text>
+
+    <!-- Card 2: Context Rot & Attention Dilution -->
+    <rect x="458" y="524" width="364" height="376" rx="20" fill="#fff5e9" stroke="#c07f34" stroke-opacity="0.28"/>
+    <text x="486" y="566" fill="#a86d26" font-size="17" font-weight="700">CHALLENGE 02</text>
+    <text x="486" y="602" fill="#1c3b57" font-size="24" font-weight="700">上下文腐烂与噪声干扰</text>
+
+    <rect x="486" y="622" width="308" height="128" rx="12" fill="#ffffff" stroke="#edd4b4"/>
+    <text x="506" y="656" fill="#9a3412" font-size="18" font-weight="700">信噪比下降（Context Rot）</text>
+    <text x="506" y="688" fill="#6b5540" font-size="16">• 无关检索片段与冗余日志堆积</text>
+    <text x="506" y="714" fill="#6b5540" font-size="16">• 过期结论与新约束发生冲突</text>
+    <text x="506" y="740" fill="#6b5540" font-size="16">• 触及上限前即出现推理退化</text>
+
+    <text x="486" y="786" fill="#554230" font-size="17">“注意力预算”是工程隐喻，</text>
+    <text x="486" y="814" fill="#554230" font-size="17">提醒把每个 Token 视为稀缺资源。</text>
+    <text x="486" y="852" fill="#7c634a" font-size="16">应对：宁精勿滥，维护最小高信号</text>
+    <text x="486" y="876" fill="#7c634a" font-size="16">Token 集合，及时清理过期状态。</text>
+
+    <!-- Card 3: Compute Cost & Latency -->
+    <rect x="852" y="524" width="364" height="376" rx="20" fill="#fdf1f3" stroke="#be6272" stroke-opacity="0.28"/>
+    <text x="880" y="566" fill="#ad4f5f" font-size="17" font-weight="700">CHALLENGE 03</text>
+    <text x="880" y="602" fill="#1c3b57" font-size="24" font-weight="700">计算成本与响应延迟</text>
+
+    <rect x="880" y="622" width="308" height="128" rx="12" fill="#ffffff" stroke="#f0cdd4"/>
+    <text x="900" y="656" fill="#9f1239" font-size="18" font-weight="700">三类开销同步放大</text>
+    <text x="900" y="688" fill="#6d4c55" font-size="16">• 预填充计算与首 Token 延迟上升</text>
+    <text x="900" y="714" fill="#6d4c55" font-size="16">• KV Cache 显存随长度线性膨胀</text>
+    <text x="900" y="740" fill="#6d4c55" font-size="16">• 重复回放推高 API 累计费用</text>
+
+    <text x="880" y="786" fill="#593d44" font-size="17">Prompt Caching 可复用固定前缀，</text>
+    <text x="880" y="814" fill="#593d44" font-size="17">省钱提速，但不减少逻辑噪声。</text>
+    <text x="880" y="852" fill="#7e5861" font-size="16">应对：前缀缓存 + 治理历史回放 +</text>
+    <text x="880" y="876" fill="#7e5861" font-size="16">按需加载并压缩长工具输出。</text>
+  </g>
+</svg>
