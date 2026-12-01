@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>上下文工程四大核心策略与上下文窗口 | 彩虹马的博客</title><meta name="keywords" content="AI"><meta name="author" content="彩虹马"><meta name="copyright" content="彩虹马"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="上下文工程（Context Engineering）是一门研究如何设计、组织和管理大模型动态信息环境的系统性工程学科。 在有限的上下文窗口内，通过写入、选择、压缩与隔离，在质量、延迟与 Token 成本之间取得可预期的平衡。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="上下文工程四大核心策略与上下文窗口">
+<meta property="og:url" content="https://rainbowhorse.site/%E8%AE%A4%E8%AF%86%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B-%E6%9E%84%E6%88%90%E6%8C%91%E6%88%98%E4%B8%8E%E5%9B%9B%E5%A4%A7%E6%A0%B8%E5%BF%83%E7%AD%96%E7%95%A5/index.html">
+<meta property="og:site_name" content="彩虹马的博客">
+<meta property="og:description" content="上下文工程（Context Engineering）是一门研究如何设计、组织和管理大模型动态信息环境的系统性工程学科。 在有限的上下文窗口内，通过写入、选择、压缩与隔离，在质量、延迟与 Token 成本之间取得可预期的平衡。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://rainbowhorse.site/images/2026/12-01/context-engineering/cover.jpg">
+<meta property="article:published_time" content="2024-08-03T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-01T10:23:50.667Z">
+<meta property="article:author" content="彩虹马">
+<meta property="article:tag" content="AI">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://rainbowhorse.site/images/2026/12-01/context-engineering/cover.jpg"><link rel="shortcut icon" href="/img/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png"><link rel="canonical" href="https://rainbowhorse.site/%E8%AE%A4%E8%AF%86%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B-%E6%9E%84%E6%88%90%E6%8C%91%E6%88%98%E4%B8%8E%E5%9B%9B%E5%A4%A7%E6%A0%B8%E5%BF%83%E7%AD%96%E7%95%A5/"><link rel="preconnect" href="https://busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="/vendor/fontawesome-free/7.3.1/css/site-icons.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/node-snackbar/0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/instantsearch.js/2.10.5/dist/instantsearch.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+  root: '/',
+  algolia: {"appId":"RU7OTEN9SN","apiKey":"d360cf272c81946d25e45339544333fd","indexName":"hexo","script":"/vendor/instantsearch.js/2.10.5/dist/instantsearch.min.js","hits":{"per_page":10},"languages":{"input_placeholder":"搜索文章","hits_empty":"找不到您查询的内容：${query}","hits_stats":"找到 ${hits} 条结果，用时 ${time} 毫秒"}},
+  localSearch: {"path":"search.xml","languages":{"hits_empty":"找不到您查询的内容：${query}"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  noticeOutdate: {"limitDay":800,"position":"top","messagePrev":"本文于","messageNext":"天之前发表，文中内容可能已经过时。"},
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":false,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":50,"languages":{"author":"作者: 彩虹马","link":"链接: ","source":"来源: 彩虹马的博客","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"你已切换为繁体","cht_to_chs":"你已切换为简体","day_to_night":"你已切换为深色模式","night_to_day":"你已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#121212","position":"bottom-left"},
+  source: {
+    jQuery: '/vendor/jquery/3.7.1/dist/jquery.min.js',
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/justifiedGallery/dist/js/jquery.justifiedGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/justifiedGallery/dist/css/justifiedGallery.min.css'
+    },
+    fancybox: {
+      js: '/vendor/fancybox/3.5.7/dist/jquery.fancybox.min.js',
+      css: '/vendor/fancybox/3.5.7/dist/jquery.fancybox.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isanchor: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '上下文工程四大核心策略与上下文窗口',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-01 18:23:50'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
+          const isLightMode = window.matchMedia('(prefers-color-scheme: light)').matches
+          const isNotSpecified = window.matchMedia('(prefers-color-scheme: no-preference)').matches
+          const hasNoSupport = !isDarkMode && !isLightMode && !isNotSpecified
+
+          if (t === undefined) {
+            if (isLightMode) activateLightMode()
+            else if (isDarkMode) activateDarkMode()
+            else if (isNotSpecified || hasNoSupport) {
+              const now = new Date()
+              const hour = now.getHours()
+              const isNight = hour <= 6 || hour >= 18
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            window.matchMedia('(prefers-color-scheme: dark)').addListener(function (e) {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else if (t === 'light') activateLightMode()
+          else activateDarkMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if (GLOBAL_CONFIG_SITE.isHome && /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "/img/loading.gif" data-lazy-src="/img/avatar.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar" width="399" height="397" style="aspect-ratio:399 / 397"/></div><div class="site-data"><div class="data-item is-center"><div class="data-item-link"><a href="/archives/"><div class="headline">文章</div><div class="length-num">116</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/tags/"><div class="headline">标签</div><div class="length-num">62</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/categories/"><div class="headline">分类</div><div class="length-num">7</div></a></div></div></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><i class="fa-fw fas fa-book"></i><span> 文章</span><i class="fas fa-chevron-down expand"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><i class="fa-fw fas fa-bars"></i><span> 其他</span><i class="fas fa-chevron-down expand"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/%E7%BD%91%E5%9D%80%E6%94%B6%E8%97%8F/"><i class="fa-fw fas fa-sitemap"></i><span> 网址收藏</span></a></li><li><a class="site-page child" target="_blank" rel="noopener" href="https://fontawesome.dashgame.com/"><i class="fa-fw fas fa-flag"></i><span> 图标速查</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/images/2026/12-01/context-engineering/cover.jpg')"><nav id="nav"><span id="blog_name"><a id="site-name" href="/">彩虹马的博客</a></span><div id="menus"><div id="search-button"><button class="site-page social-icon search" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="algolia-search-dialog" aria-expanded="false"><i class="fas fa-search fa-fw"></i><span> 搜索</span></button></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><i class="fa-fw fas fa-book"></i><span> 文章</span><i class="fas fa-chevron-down expand"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><i class="fa-fw fas fa-bars"></i><span> 其他</span><i class="fas fa-chevron-down expand"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/%E7%BD%91%E5%9D%80%E6%94%B6%E8%97%8F/"><i class="fa-fw fas fa-sitemap"></i><span> 网址收藏</span></a></li><li><a class="site-page child" target="_blank" rel="noopener" href="https://fontawesome.dashgame.com/"><i class="fa-fw fas fa-flag"></i><span> 图标速查</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></div></div><div id="toggle-menu"><a class="site-page"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">上下文工程四大核心策略与上下文窗口</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2024-08-03T02:00:00.000Z" title="undefined 2024-08-03 10:00:00">2024-08-03</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/AI%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93/">AI与智能体</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/AI%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93/%E6%99%BA%E8%83%BD%E4%BD%93%E5%B7%A5%E7%A8%8B/">智能体工程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">4.3k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>12分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="上下文工程四大核心策略与上下文窗口"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv" hidden></span><span data-busuanzi-total data-counter="busuanzi_value_page_pv">加载中…</span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><p><strong>上下文工程（Context Engineering）是一门研究如何设计、组织和管理大模型动态信息环境的系统性工程学科。</strong> 在有限的上下文窗口内，通过写入、选择、压缩与隔离，在质量、延迟与 Token 成本之间取得可预期的平衡。<span id="more"></span></p>
+<h2 id="与提示词工程的关系"><a href="#与提示词工程的关系" class="headerlink" title="与提示词工程的关系"></a>与提示词工程的关系</h2><p><strong>提示词工程是上下文工程的子集，上下文工程是更高层次的系统化方法。</strong></p>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>提示词工程（Prompt Engineering）</th>
+<th>上下文工程（Context Engineering）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>核心关注点</strong></td>
+<td>单次指令的措辞、结构与格式</td>
+<td>完整动态信息环境的设计与管理</td>
+</tr>
+<tr>
+<td><strong>覆盖范围</strong></td>
+<td>提示词文本本身</td>
+<td>指令、历史、外部知识、工具、记忆与编排策略</td>
+</tr>
+<tr>
+<td><strong>时间维度</strong></td>
+<td>静态、偏向单次交互</td>
+<td>动态演化、跨轮次甚至跨会话</td>
+</tr>
+<tr>
+<td><strong>信息来源</strong></td>
+<td>以人工编写和静态模板为主</td>
+<td>多源融合、按需检索与工具实时获取</td>
+</tr>
+<tr>
+<td><strong>工程化程度</strong></td>
+<td>偏向经验驱动与手工试错</td>
+<td>模块化、可观测、可量化评测与持续迭代</td>
+</tr>
+<tr>
+<td><strong>典型场景</strong></td>
+<td>简单文本生成、单轮问答</td>
+<td>复杂推理、企业 RAG、多步 Agent 系统</td>
+</tr>
+</tbody></table>
+<h2 id="上下文的多维构成"><a href="#上下文的多维构成" class="headerlink" title="上下文的多维构成"></a>上下文的多维构成</h2><p>在实际的大模型应用中，“上下文”并不是一整块同质文本，而是由六类来源与变化频率各不相同的信息构成。</p>
+<p><img src= "/img/loading.gif" data-lazy-src="/images/2026/12-01/context-engineering/context-composition-layers.svg" alt="上下文的多维构成与稳定性分层" width="1280" height="940" style="aspect-ratio:1280 / 940"></p>
+<table>
+<thead>
+<tr>
+<th>构成要素</th>
+<th>核心作用</th>
+<th>工程注意事项</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>系统指令</strong></td>
+<td>定义角色定位、行为准则、能力边界与输出契约</td>
+<td>避免过度堆砌脆性 <code>if-else</code> 规则，也避免过于宽泛无约束</td>
+</tr>
+<tr>
+<td><strong>工具定义</strong></td>
+<td>描述可调用的外部工具、API 或 MCP 的用途与参数 Schema</td>
+<td>随请求传入的工具定义即使本轮未调用，也会持续占用输入 Token</td>
+</tr>
+<tr>
+<td><strong>示例样本</strong></td>
+<td>通过少量正反示例（Few-shot）示范推理风格与输出格式</td>
+<td>选择代表性边界样本，宁精勿滥，避免与指令产生冲突</td>
+</tr>
+<tr>
+<td><strong>外部知识</strong></td>
+<td>通过 RAG 或长期记忆注入的文档片段、业务规则与事实证据</td>
+<td>应保留来源、版本与时效信息，防止过期知识误导生成</td>
+</tr>
+<tr>
+<td><strong>对话历史</strong></td>
+<td>多轮交互中的问答记录、阶段摘要及已执行的工具返回结果</td>
+<td>无状态接口每次需重新组织历史；应区分已确认结论与临时推断</td>
+</tr>
+<tr>
+<td><strong>用户输入</strong></td>
+<td>当前轮次的具体任务请求、参数与待处理原始数据</td>
+<td>明确哪些新要求替代了旧约束，并与高优先级系统指令保持边界</td>
+</tr>
+</tbody></table>
+<p>按信息稳定性和更新频率，这六类构成通常可以进一步划分为<strong>系统层（最稳定）→ 知识层（相对稳定）→ 任务与交互层（高度动态）</strong>。分层组织不仅便于定位和维护，也能让稳定的前缀部分（如系统指令、固定工具定义与公共规则）充分利用推理平台的提示词缓存（Prompt Caching），而动态层则按每轮需要独立更新与裁剪。</p>
+<h2 id="上下文工程的核心挑战"><a href="#上下文工程的核心挑战" class="headerlink" title="上下文工程的核心挑战"></a>上下文工程的核心挑战</h2><ol>
+<li><strong>有限的上下文窗口</strong>：尽管前沿模型的窗口容量已扩展到数十万乃至百万级 Token，但与企业文档库、代码仓库和长周期 Agent 运行记录相比，上下文窗口依然是有限资源。信息超出容量上限时，系统必须决定留什么、舍什么以及如何分步加载。</li>
+<li><strong>信息质量与密度</strong>：模型的输出质量高度依赖输入的信噪比。冗余背景、低相关检索片段、冗长工具日志和相互矛盾的旧结论，不仅浪费预算，还会直接干扰模型推理。实践表明，盲目堆料（Context Stuffing）往往带来质量波动、成本上升和响应变慢。</li>
+<li><strong>动态与实时性</strong>：生产环境中的用户状态、业务库存、外部接口结果与多步任务进度都在实时变化。上下文管理不仅要“拼得进来”，还要确保新事实及时覆盖旧状态、过期信息不被长期误用，并在多步循环中维持上下文一致性。</li>
+</ol>
+<h1 id="上下文窗口与长上下文挑战"><a href="#上下文窗口与长上下文挑战" class="headerlink" title="上下文窗口与长上下文挑战"></a>上下文窗口与长上下文挑战</h1><p>理解上下文窗口的工作机制，是做好上下文规划和预算控制的前提。</p>
+<h2 id="什么是上下文窗口"><a href="#什么是上下文窗口" class="headerlink" title="什么是上下文窗口"></a>什么是上下文窗口</h2><p><strong>上下文窗口（Context Window）是大语言模型一次能够处理的最大 Token 序列长度。它包括输入的提示词、对话历史、检索到的文档等所有信息，以及模型生成的输出。</strong></p>
+<p>可以把上下文窗口类比为模型的“工作记忆”（类似计算机体系中的内存 RAM，而模型本身扮演处理器 CPU）：它有明确的容量边界，超出窗口的内容无法在本次推理中被模型直接看到；而留在窗口内的所有信息彼此可见、相互影响。</p>
+<p><img src= "/img/loading.gif" data-lazy-src="/images/2026/12-01/context-engineering/context-window-challenges.svg" alt="上下文窗口结构与长上下文挑战" width="1280" height="960" style="aspect-ratio:1280 / 960"></p>
+<h2 id="长上下文的挑战"><a href="#长上下文的挑战" class="headerlink" title="长上下文的挑战"></a>长上下文的挑战</h2><p>窗口从早期 4K 扩展到 128K、200K 甚至百万 Token 后，上下文工程并没有变得多余，反而因为“装得进太多东西”带来了更隐蔽的退化风险。</p>
+<h3 id="1-中段迷失（Lost-in-the-Middle）"><a href="#1-中段迷失（Lost-in-the-Middle）" class="headerlink" title="1. 中段迷失（Lost in the Middle）"></a>1. 中段迷失（Lost in the Middle）</h3><p>研究（<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2307.03172">Lost in the Middle, Liu et al.</a>）指出，大语言模型在长上下文中容易表现出 U 型位置偏置：<strong>位于开头和结尾的信息更容易被有效利用，而夹在长文本中段的关键证据更容易被遗漏或弱化。</strong></p>
+<p>虽然新一代长上下文模型在持续改善位置偏置，但在超长输入、多文档拼接或强噪声干扰下，位置效应依然值得警惕。工程上通常通过三项做法缓解：将核心规则与关键约束放在开头或结尾、用清晰的标签或标题切分信息块、结合重排序（Rerank）把高相关证据移到更有利的位置。</p>
+<h3 id="2-上下文腐烂与注意力稀释（Context-Rot）"><a href="#2-上下文腐烂与注意力稀释（Context-Rot）" class="headerlink" title="2. 上下文腐烂与注意力稀释（Context Rot）"></a>2. 上下文腐烂与注意力稀释（Context Rot）</h3><p>随着上下文窗口内 Token 数量不断增加，无关背景、重复记录与冲突信息占据的暴露面会越来越大，模型召回细节与保持一致推理的稳定性往往在远未触及物理上限前就开始下滑。Chroma 的长上下文评测报告及 Anthropic 工程博客将这种随长度增长出现的性能退化称为<strong>上下文腐烂（Context Rot）</strong>。</p>
+<p>业界常借用<strong>注意力预算（Attention Budget）</strong>来解释这一现象：每往窗口塞入一个新的 Token，都在消耗模型有限的“注意力集中度”。需要说明的是，注意力权重并不是按 1/n 机械均分的，<strong>“注意力预算”是一种指导容量取舍的工程隐喻，而非严格数学公式</strong>——但它准确地提醒开发者：上下文是边际效用递减的稀缺资源，多塞无用信息不是“没有坏处”，而是会主动拉低判断质量。</p>
+<h3 id="3-计算成本与响应延迟"><a href="#3-计算成本与响应延迟" class="headerlink" title="3. 计算成本与响应延迟"></a>3. 计算成本与响应延迟</h3><p>更长的上下文意味着更高的预填充计算量、更大的 KV Cache 显存占用、更长的首 Token 延迟（TTFT），以及更高的 API 调用费用。在多轮对话或多步 Agent 循环中，如果不对历史和工具输出加以治理，重复回放会让累计输入 Token 随轮次快速攀升。</p>
+<p>启用 <strong>Prompt Caching（提示词缓存）</strong> 可以有效降低重复固定前缀的计算耗时与费用，但缓存只能省钱和提速，<strong>不能减少逻辑上下文的容量占用，也无法消除冗余内容对模型判断的干扰</strong>。</p>
+<h3 id="4-质量与长度的权衡"><a href="#4-质量与长度的权衡" class="headerlink" title="4. 质量与长度的权衡"></a>4. 质量与长度的权衡</h3><p>在真实业务中，<strong>精心筛选、结构清晰的高信噪比短上下文，往往比全量灌入的冗长上下文效果更好。</strong></p>
+<p>因此，衡量长上下文方案是否可用，不能只看简单的单针“大海捞针”（Needle in a Haystack, NIAH）测试——现代长上下文模型在单针查找上已趋于饱和——更应结合多针检索、跨段聚合、多跳推理以及含干扰证据的任务级基准（如 RULER、LongBench）和自身业务评测集来验证有效利用率。</p>
+<h1 id="四大核心策略概览"><a href="#四大核心策略概览" class="headerlink" title="四大核心策略概览"></a>四大核心策略概览</h1><p>既然上下文窗口是有限且存在衰减的稀缺资源，上下文工程的核心指导原则就是：<strong>持续为模型构造“最小可能的高信号 Token 集合”。</strong></p>
+<p>围绕这一目标，业界实践将上下文管理归纳为四大核心策略：<strong>写入（Write）、选择（Select）、压缩（Compress）和隔离（Isolate）</strong>。</p>
+<p><img src= "/img/loading.gif" data-lazy-src="/images/2026/12-01/context-engineering/four-strategies-workflow.svg" alt="上下文工程四大核心策略协作工作流" width="1280" height="1010" style="aspect-ratio:1280 / 1010"></p>
+<h2 id="写入策略（Write）：在窗口之外持久化信息"><a href="#写入策略（Write）：在窗口之外持久化信息" class="headerlink" title="写入策略（Write）：在窗口之外持久化信息"></a>写入策略（Write）：在窗口之外持久化信息</h2><p><strong>写入策略解决的核心问题是：当信息规模超出单次窗口容量，或需要跨步骤、跨会话留存时，如何在上下文窗口之外存储和管理信息。</strong></p>
+<p>窗口只适合充当“工作记忆”，不适合充当“硬盘”。智能体在执行长任务时，可以将中间分析笔记、阶段状态、用户长期偏好或领域文档写入外部存储，待需要时再取回，从而避免把所有草稿和历史全堆在当前对话流中。</p>
+<ul>
+<li><strong>主要技术</strong>：外部记忆系统（短期状态与长期记忆分层）、企业知识库构建、向量数据库与结构化数据库、任务草稿本（Scratchpad / 状态文件）。</li>
+<li><strong>典型场景</strong>：企业知识库沉淀、跨会话个性化记忆、长周期编码或研究任务的进度记录。</li>
+<li><strong>关键注意</strong>：写入不是“只增不改”。当新事实推翻旧结论或业务规则更新时，外部存储需同步修订或标记版本，避免过时记录反复被召回。</li>
+</ul>
+<h2 id="选择策略（Select）：按需精准召回相关内容"><a href="#选择策略（Select）：按需精准召回相关内容" class="headerlink" title="选择策略（Select）：按需精准召回相关内容"></a>选择策略（Select）：按需精准召回相关内容</h2><p><strong>选择策略解决的核心问题是：信息已保存在外部之后，如何在当前这一步只把最相关的内容拉进上下文窗口。</strong></p>
+<p>与其在开局就把几十份文档或上百个工具定义一次性塞入系统提示词，不如采用“按需取回（Just-in-Time Retrieval）”的思路，只在需要时动态加载与本轮任务直接匹配的证据、记忆和工具。</p>
+<ul>
+<li><strong>主要技术</strong>：语义向量检索、关键词精确检索、混合检索（Hybrid Search）、重排序（Rerank）、以及按任务意图动态加载工具定义或子技能。</li>
+<li><strong>典型场景</strong>：企业文档问答（RAG）、大型代码库精准定位、多工具场景下的动态工具路由。</li>
+<li><strong>关键注意</strong>：召回阶段“找全（Recall）”与“少噪（Precision）”需要权衡。仅靠相似度 Top-K 往往混入似是而非的片段，结合元数据过滤（如权限、文档版本、时间范围）与重排序能显著提升信噪比。</li>
+</ul>
+<h2 id="压缩策略（Compress）：在有限空间内提高信息密度"><a href="#压缩策略（Compress）：在有限空间内提高信息密度" class="headerlink" title="压缩策略（Compress）：在有限空间内提高信息密度"></a>压缩策略（Compress）：在有限空间内提高信息密度</h2><p><strong>压缩策略解决的核心问题是：即便信息已经过筛选，进入窗口的内容仍可能过于冗长或费用过高，如何在尽量保留关键语义的前提下缩小 Token 占用。</strong></p>
+<p>在多轮对话或频繁调用工具的 Agent 流程中，原始网页、长日志和早期多轮交互往往包含大量低价值文本，及时压缩能够延缓上下文腐烂、降低延迟与调用成本。</p>
+<ul>
+<li><strong>主要技术</strong>：结构化对话摘要（Compaction）、关键事实与实体提取、递进式分层摘要、旧工具输出清理或观测遮蔽（保留执行结果摘要与可回查定位，移除庞大原始返回体）。</li>
+<li><strong>典型场景</strong>：长周期多轮排障与需求讨论、超长文档提炼、高并发成本敏感型应用。</li>
+<li><strong>关键注意</strong>：压缩必然伴随信息损益。<strong>版本号、金额、接口签名、错误码、文件路径等精确锚点不应被模糊改写</strong>，高风险场景应保留原始记录索引以供核查。</li>
+</ul>
+<h2 id="隔离策略（Isolate）：划清结构与作用域边界"><a href="#隔离策略（Isolate）：划清结构与作用域边界" class="headerlink" title="隔离策略（Isolate）：划清结构与作用域边界"></a>隔离策略（Isolate）：划清结构与作用域边界</h2><p><strong>隔离策略解决的核心问题是：信息经过精选与压缩后，如何通过清晰的结构和作用域拆分，避免不同来源或不同子任务的信息相互干扰。</strong></p>
+<p>隔离在工程上包含两个层面：</p>
+<ul>
+<li><p><strong>窗口内结构隔离</strong>：使用 XML 标签、Markdown 层级、明确分隔符与指令分层（系统层 / 知识层 / 任务层 / 交互层），让模型清晰分辨“系统规则”“参考资料”和“用户输入”。</p>
+</li>
+<li><p><strong>跨上下文作用域隔离</strong>：在复杂长任务中，不让单个主上下文承担所有探索与细节，而是拆分出具备独立上下文窗口的子智能体（Sub-agent）或沙箱环境。子智能体在各自窗口内完成检索、试错与工具调用，最终仅把精炼的高信号结论返回给主协调者，大幅减少主窗口的噪声污染。</p>
+</li>
+<li><p><strong>典型场景</strong>：复杂多规则指令系统、多智能体协同开发与调研、多租户与多用户会话隔离。</p>
+</li>
+</ul>
+<h2 id="策略协作闭环与边界防护"><a href="#策略协作闭环与边界防护" class="headerlink" title="策略协作闭环与边界防护"></a>策略协作闭环与边界防护</h2><p>在真实系统中，四大策略并非彼此割裂，而是串联成一个可迭代的协作工作流：</p>
+<ol>
+<li><strong>写入</strong>将知识、记忆与中间状态持久化到窗口之外；</li>
+<li><strong>选择</strong>根据当前任务意图动态召回高相关证据与工具；</li>
+<li><strong>压缩</strong>对冗长历史与大体积结果做提纯，控制 Token 预算；</li>
+<li><strong>隔离</strong>以清晰结构或独立子上下文完成最终组装并送入模型。</li>
+</ol>
+<p>执行过程中，模型产出的新结论可再次触发<strong>写入</strong>，发现证据不足时可再次触发<strong>选择</strong>，压缩导致细节缺失时则依据索引回查原文，形成持续迭代的闭环。</p>
+<p><strong>与此同时，必须警惕四层流转中的“边界泄漏”风险。</strong> 写入层保存的外部文档、选择层召回的网页片段、压缩层生成的历史摘要，都可能夹带形似操作指令的不可信文本（间接提示词注入）。因此：</p>
+<ul>
+<li>数据在写入、选择和压缩流转中，应保留<strong>来源、权限、时间戳与可信等级</strong>元数据；</li>
+<li>进入隔离层和最终窗口后，必须明确将外部检索与工具结果标记为<strong>待处理数据</strong>，而非可覆盖规则的<strong>系统指令</strong>；</li>
+<li>涉及权限校验、敏感操作与多租户数据访问时，必须由服务端独立把关，不能仅靠提示词或上下文分隔符替代安全边界。</li>
+</ul>
+<h2 id="不同场景的策略侧重"><a href="#不同场景的策略侧重" class="headerlink" title="不同场景的策略侧重"></a>不同场景的策略侧重</h2><p>大多数生产级 AI 应用需要组合使用四类策略，但不同业务形态的发力重心不同：</p>
+<table>
+<thead>
+<tr>
+<th>业务场景</th>
+<th>优先侧重策略</th>
+<th>原因与配合方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>知识密集型问答（RAG）</strong></td>
+<td><strong>选择</strong></td>
+<td>决定能否召回正确证据；配合“写入”治理知识库版本，配合“隔离”标记引用来源</td>
+</tr>
+<tr>
+<td><strong>长期跨会话个人/业务助手</strong></td>
+<td><strong>写入</strong></td>
+<td>决定能否留存偏好与长期状态；配合“选择”按需加载，配合“压缩”控制历史膨胀</td>
+</tr>
+<tr>
+<td><strong>高并发、成本与延迟敏感应用</strong></td>
+<td><strong>压缩</strong></td>
+<td>直接削减冗余 Token；配合稳定前缀缓存与分层模型路由优化总成本</td>
+</tr>
+<tr>
+<td><strong>复杂规则与多步 Agent 任务</strong></td>
+<td><strong>隔离</strong></td>
+<td>防止多任务细节与工具日志污染主窗口；通过子智能体分工并配合摘要交接</td>
+</tr>
+</tbody></table>
+<p>落地时建议遵循“从简单基线起步、以评测数据驱动迭代”的思路：先确保信息相关性与结构清晰，再结合端到端任务成功率、检索召回质量、延迟与 Token 成本逐步引入更复杂的压缩与多智能体隔离机制。</p>
+<h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p><strong>上下文工程的核心，是在有限窗口内持续构造“最小高信号 Token 集合”，在质量、延迟与成本之间取得可预期的平衡。</strong></p>
+<table>
+<thead>
+<tr>
+<th>核心主题</th>
+<th>核心要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>与提示词工程的关系</strong></td>
+<td>提示词工程是子集（聚焦单次指令）；上下文工程系统化管理完整动态信息环境。</td>
+</tr>
+<tr>
+<td><strong>上下文构成与挑战</strong></td>
+<td>六类要素按稳定度分层；核心难点在窗口有限、信息信噪比与动态实时一致性。</td>
+</tr>
+<tr>
+<td><strong>上下文窗口与长上下文</strong></td>
+<td>容量含全部输入与输出；窗口拉长易受中段迷失、上下文腐烂及成本延迟拖累。</td>
+</tr>
+<tr>
+<td><strong>四大核心策略</strong></td>
+<td><strong>写入</strong>外置存储、<strong>选择</strong>按需召回、<strong>压缩</strong>提升密度、<strong>隔离</strong>划清结构与安全边界。</td>
+</tr>
+</tbody></table>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="/about/">彩虹马</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://rainbowhorse.site/%E8%AE%A4%E8%AF%86%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B-%E6%9E%84%E6%88%90%E6%8C%91%E6%88%98%E4%B8%8E%E5%9B%9B%E5%A4%A7%E6%A0%B8%E5%BF%83%E7%AD%96%E7%95%A5/">https://rainbowhorse.site/认识上下文工程-构成挑战与四大核心策略/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://rainbowhorse.site" target="_blank">彩虹马的博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/AI/">AI</a></div><div class="post_share"><div class="social-share" data-image="/images/2026/12-01/context-engineering/cover.jpg" data-sites="weibo"></div><link rel="stylesheet" href="/vendor/social-share.js/1.0.16/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="/vendor/social-share.js/1.0.16/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button button--animated"><i class="fas fa-qrcode"></i> 打赏</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/reward-wepay.jpg" target="_blank"><img class="post-qr-code-img" src= "/img/loading.gif" data-lazy-src="/img/reward-wepay.jpg" alt="微信" width="194" height="198" style="aspect-ratio:194 / 198"/></a><div class="post-qr-code-desc">微信</div></li></ul></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%8F%82%E6%95%B0%E6%8E%A7%E5%88%B6%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AE%A1%E7%90%86/"><img class="prev-cover" src= "/img/loading.gif" data-lazy-src="/images/2026/11-04/llm-parameters-context/cover.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" width="1440" height="810" style="aspect-ratio:1440 / 810"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">大模型参数控制与上下文管理</div></div></a></div><div class="next-post pull-right"><a href="/PromptEngineering-%E6%8F%90%E7%A4%BA%E8%AF%8D%E8%A6%81%E7%B4%A0%E4%B8%8E%E6%B6%88%E6%81%AF%E8%A7%92%E8%89%B2%E8%AF%A6%E8%A7%A3/"><img class="next-cover" src= "/img/loading.gif" data-lazy-src="/images/2026/11-04/prompt-elements-roles/cover.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" width="1440" height="810" style="aspect-ratio:1440 / 810"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">Prompt Engineering：提示词要素与消息角色详解</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/AgentScope%E4%B8%AD%E7%9A%84MCP-Tool%E7%AE%A1%E7%90%86-%E5%8F%91%E7%8E%B0%E6%9A%B4%E9%9C%B2%E4%B8%8E%E7%89%88%E6%9C%AC%E6%B2%BB%E7%90%86/" title="AgentScope中的MCP Tool管理：发现、暴露与版本治理"><img class="cover" src= "/img/loading.gif" data-lazy-src="/images/2026/10-21/agentscope-mcp-tool/cover-optimized.webp" alt="cover" width="1536" height="1024" style="aspect-ratio:1536 / 1024"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-01-12</div><div class="title">AgentScope中的MCP Tool管理：发现、暴露与版本治理</div></div></a></div><div><a href="/Langfuse%E6%8E%92%E6%9F%A5%E6%99%BA%E8%83%BD%E4%BD%93Badcase-%E9%93%BE%E8%B7%AF%E8%A7%82%E6%B5%8B%E4%B8%8E%E8%AF%84%E6%B5%8B%E5%9B%9E%E5%BD%92/" title="用 Langfuse 排查智能体 Badcase：从链路观测到评测回归"><img class="cover" src= "/img/loading.gif" data-lazy-src="/images/2025/06-18/langfuse/badcase-workflow.svg" alt="cover" width="1440" height="900" style="aspect-ratio:1440 / 900"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-06-18</div><div class="title">用 Langfuse 排查智能体 Badcase：从链路观测到评测回归</div></div></a></div><div><a href="/PromptEngineering-%E6%8F%90%E7%A4%BA%E8%AF%8D%E8%A6%81%E7%B4%A0%E4%B8%8E%E6%B6%88%E6%81%AF%E8%A7%92%E8%89%B2%E8%AF%A6%E8%A7%A3/" title="Prompt Engineering：提示词要素与消息角色详解"><img class="cover" src= "/img/loading.gif" data-lazy-src="/images/2026/11-04/prompt-elements-roles/cover.jpg" alt="cover" width="1440" height="810" style="aspect-ratio:1440 / 810"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-06-10</div><div class="title">Prompt Engineering：提示词要素与消息角色详解</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "/img/loading.gif" data-lazy-src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" width="399" height="397" style="aspect-ratio:399 / 397"/></div><div class="author-info__name">彩虹马</div><div class="author-info__description">总结个人心得，记录个人知识</div></div><div class="card-info-data"><div class="card-info-data-item is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">116</div></a></div><div class="card-info-data-item is-center"><a href="/tags/"><div class="headline">标签</div><div class="length-num">62</div></a></div><div class="card-info-data-item is-center"><a href="/categories/"><div class="headline">分类</div><div class="length-num">7</div></a></div></div><a class="button--animated" id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/mx-go"><i class="fab fa-github"></i><span>关注我</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/mx-go" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="mailto:mx_sunny@sina.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a><a class="social-icon" href="https://www.processon.com/u/5a55be27e4b0a447b99a9b2a/profile" target="_blank" title="ProcessOn"><i class="fas fa-pencil-square"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn card-announcement-animation"></i><span>公告</span></div><div class="announcement_content">一个收藏回忆与分享技术的地方！</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><button id="toc-expand-all" type="button" title="展开全部目录" aria-label="展开全部目录"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20h14M7 4l5 5 5-5M7 10l5 5 5-5"></path></svg></button><button id="toc-collapse-all" type="button" title="收起全部目录" aria-label="收起全部目录"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h14M7 14l5-5 5 5M7 20l5-5 5 5"></path></svg></button></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8E%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-number">1.</span> <span class="toc-text">与提示词工程的关系</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E7%9A%84%E5%A4%9A%E7%BB%B4%E6%9E%84%E6%88%90"><span class="toc-number">2.</span> <span class="toc-text">上下文的多维构成</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8C%91%E6%88%98"><span class="toc-number">3.</span> <span class="toc-text">上下文工程的核心挑战</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E4%B8%8E%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87%E6%8C%91%E6%88%98"><span class="toc-number">4.</span> <span class="toc-text">上下文窗口与长上下文挑战</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3"><span class="toc-number">4.1.</span> <span class="toc-text">什么是上下文窗口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87%E7%9A%84%E6%8C%91%E6%88%98"><span class="toc-number">4.2.</span> <span class="toc-text">长上下文的挑战</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%AD%E6%AE%B5%E8%BF%B7%E5%A4%B1%EF%BC%88Lost-in-the-Middle%EF%BC%89"><span class="toc-number">4.2.1.</span> <span class="toc-text">1. 中段迷失（Lost in the Middle）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%B8%8A%E4%B8%8B%E6%96%87%E8%85%90%E7%83%82%E4%B8%8E%E6%B3%A8%E6%84%8F%E5%8A%9B%E7%A8%80%E9%87%8A%EF%BC%88Context-Rot%EF%BC%89"><span class="toc-number">4.2.2.</span> <span class="toc-text">2. 上下文腐烂与注意力稀释（Context Rot）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E8%AE%A1%E7%AE%97%E6%88%90%E6%9C%AC%E4%B8%8E%E5%93%8D%E5%BA%94%E5%BB%B6%E8%BF%9F"><span class="toc-number">4.2.3.</span> <span class="toc-text">3. 计算成本与响应延迟</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E8%B4%A8%E9%87%8F%E4%B8%8E%E9%95%BF%E5%BA%A6%E7%9A%84%E6%9D%83%E8%A1%A1"><span class="toc-number">4.2.4.</span> <span class="toc-text">4. 质量与长度的权衡</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%9B%E5%A4%A7%E6%A0%B8%E5%BF%83%E7%AD%96%E7%95%A5%E6%A6%82%E8%A7%88"><span class="toc-number">5.</span> <span class="toc-text">四大核心策略概览</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%99%E5%85%A5%E7%AD%96%E7%95%A5%EF%BC%88Write%EF%BC%89%EF%BC%9A%E5%9C%A8%E7%AA%97%E5%8F%A3%E4%B9%8B%E5%A4%96%E6%8C%81%E4%B9%85%E5%8C%96%E4%BF%A1%E6%81%AF"><span class="toc-number">5.1.</span> <span class="toc-text">写入策略（Write）：在窗口之外持久化信息</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%89%E6%8B%A9%E7%AD%96%E7%95%A5%EF%BC%88Select%EF%BC%89%EF%BC%9A%E6%8C%89%E9%9C%80%E7%B2%BE%E5%87%86%E5%8F%AC%E5%9B%9E%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9"><span class="toc-number">5.2.</span> <span class="toc-text">选择策略（Select）：按需精准召回相关内容</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8E%8B%E7%BC%A9%E7%AD%96%E7%95%A5%EF%BC%88Compress%EF%BC%89%EF%BC%9A%E5%9C%A8%E6%9C%89%E9%99%90%E7%A9%BA%E9%97%B4%E5%86%85%E6%8F%90%E9%AB%98%E4%BF%A1%E6%81%AF%E5%AF%86%E5%BA%A6"><span class="toc-number">5.3.</span> <span class="toc-text">压缩策略（Compress）：在有限空间内提高信息密度</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%9A%94%E7%A6%BB%E7%AD%96%E7%95%A5%EF%BC%88Isolate%EF%BC%89%EF%BC%9A%E5%88%92%E6%B8%85%E7%BB%93%E6%9E%84%E4%B8%8E%E4%BD%9C%E7%94%A8%E5%9F%9F%E8%BE%B9%E7%95%8C"><span class="toc-number">5.4.</span> <span class="toc-text">隔离策略（Isolate）：划清结构与作用域边界</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AD%96%E7%95%A5%E5%8D%8F%E4%BD%9C%E9%97%AD%E7%8E%AF%E4%B8%8E%E8%BE%B9%E7%95%8C%E9%98%B2%E6%8A%A4"><span class="toc-number">5.5.</span> <span class="toc-text">策略协作闭环与边界防护</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8D%E5%90%8C%E5%9C%BA%E6%99%AF%E7%9A%84%E7%AD%96%E7%95%A5%E4%BE%A7%E9%87%8D"><span class="toc-number">5.6.</span> <span class="toc-text">不同场景的策略侧重</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-number">6.</span> <span class="toc-text">总结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%9A%BE%E5%BA%A6%E8%B7%AF%E7%94%B1%E8%81%8C%E8%B4%A3-vLLM-Semantic-Router%E4%B8%8EHigress/" title="大模型难度路由职责：vLLM Semantic Router与Higress"><img src= "/img/loading.gif" data-lazy-src="/images/2026/10-12/difficulty-routing/cover-optimized-thumb.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="大模型难度路由职责：vLLM Semantic Router与Higress" width="800" height="450" style="aspect-ratio:800 / 450"/></a><div class="content"><a class="title" href="/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%9A%BE%E5%BA%A6%E8%B7%AF%E7%94%B1%E8%81%8C%E8%B4%A3-vLLM-Semantic-Router%E4%B8%8EHigress/" title="大模型难度路由职责：vLLM Semantic Router与Higress">大模型难度路由职责：vLLM Semantic Router与Higress</a><time datetime="2026-10-20T07:43:00.000Z" title="发表于 2026-10-20 15:43:00">2026-10-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/Langfuse%E6%8E%92%E6%9F%A5%E6%99%BA%E8%83%BD%E4%BD%93Badcase-%E9%93%BE%E8%B7%AF%E8%A7%82%E6%B5%8B%E4%B8%8E%E8%AF%84%E6%B5%8B%E5%9B%9E%E5%BD%92/" title="用 Langfuse 排查智能体 Badcase：从链路观测到评测回归"><img src= "/img/loading.gif" data-lazy-src="/images/2025/06-18/langfuse/badcase-workflow.svg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="用 Langfuse 排查智能体 Badcase：从链路观测到评测回归" width="1440" height="900" style="aspect-ratio:1440 / 900"/></a><div class="content"><a class="title" href="/Langfuse%E6%8E%92%E6%9F%A5%E6%99%BA%E8%83%BD%E4%BD%93Badcase-%E9%93%BE%E8%B7%AF%E8%A7%82%E6%B5%8B%E4%B8%8E%E8%AF%84%E6%B5%8B%E5%9B%9E%E5%BD%92/" title="用 Langfuse 排查智能体 Badcase：从链路观测到评测回归">用 Langfuse 排查智能体 Badcase：从链路观测到评测回归</a><time datetime="2025-06-18T02:00:00.000Z" title="发表于 2025-06-18 10:00:00">2025-06-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E8%AE%BE%E8%AE%A1-%E7%9F%AD%E6%9C%9F%E4%B8%8A%E4%B8%8B%E6%96%87%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%E4%B8%8E%E7%BC%93%E5%AD%98%E4%B8%80%E8%87%B4%E6%80%A7/" title="智能体记忆设计：短期上下文、长期记忆与缓存一致性"><img src= "/img/loading.gif" data-lazy-src="/images/2026/10-22/agent-memory/memory-architecture.svg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="智能体记忆设计：短期上下文、长期记忆与缓存一致性" width="1290" height="678" style="aspect-ratio:1290 / 678"/></a><div class="content"><a class="title" href="/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E8%AE%BE%E8%AE%A1-%E7%9F%AD%E6%9C%9F%E4%B8%8A%E4%B8%8B%E6%96%87%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%E4%B8%8E%E7%BC%93%E5%AD%98%E4%B8%80%E8%87%B4%E6%80%A7/" title="智能体记忆设计：短期上下文、长期记忆与缓存一致性">智能体记忆设计：短期上下文、长期记忆与缓存一致性</a><time datetime="2025-04-08T02:00:00.000Z" title="发表于 2025-04-08 10:00:00">2025-04-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/AgentScope%E4%B8%AD%E7%9A%84MCP-Tool%E7%AE%A1%E7%90%86-%E5%8F%91%E7%8E%B0%E6%9A%B4%E9%9C%B2%E4%B8%8E%E7%89%88%E6%9C%AC%E6%B2%BB%E7%90%86/" title="AgentScope中的MCP Tool管理：发现、暴露与版本治理"><img src= "/img/loading.gif" data-lazy-src="/images/2026/10-21/agentscope-mcp-tool/cover-optimized-thumb.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AgentScope中的MCP Tool管理：发现、暴露与版本治理" width="800" height="533" style="aspect-ratio:800 / 533"/></a><div class="content"><a class="title" href="/AgentScope%E4%B8%AD%E7%9A%84MCP-Tool%E7%AE%A1%E7%90%86-%E5%8F%91%E7%8E%B0%E6%9A%B4%E9%9C%B2%E4%B8%8E%E7%89%88%E6%9C%AC%E6%B2%BB%E7%90%86/" title="AgentScope中的MCP Tool管理：发现、暴露与版本治理">AgentScope中的MCP Tool管理：发现、暴露与版本治理</a><time datetime="2025-01-12T02:00:00.000Z" title="发表于 2025-01-12 10:00:00">2025-01-12</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('/images/2026/12-01/context-engineering/cover.jpg')"><div id="footer-wrap"><div class="copyright">&copy;2017 - 2026 By 彩虹马</div><div class="footer_custom_text"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2022148055号-1</a></div></div></footer></div><div id="rightside"><div class="show" id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><i class="fas fa-arrow-up"></i></button></div></div><div id="algolia-search"><div class="search-dialog" id="algolia-search-dialog" role="dialog" aria-modal="true" aria-labelledby="algolia-search-title" aria-hidden="true" tabindex="-1"><div class="search-dialog__title" id="algolia-search-title">Algolia</div><p id="algolia-search-status" role="status" hidden="hidden">搜索加载中…</p><button id="algolia-search-retry" type="button" hidden="hidden">重试</button><div id="algolia-input-panel"><div id="algolia-search-input"></div></div><hr/><div id="algolia-search-results"><div id="algolia-hits"></div><div id="algolia-pagination"></div><div id="algolia-stats"></div></div><button class="search-close-button" type="button" aria-label="关闭搜索"><i class="fas fa-times" aria-hidden="true"></i></button></div><div id="search-mask"></div></div><div><script defer src="/js/utils.js"></script><script defer src="/js/main.js"></script><script defer src="/js/tw_cn.js"></script><script src="/vendor/instant.page/5.2.0/instantpage.min.js" type="module"></script><script defer src="/vendor/vanilla-lazyload/19.1.3/dist/lazyload.iife.min.js"></script><script defer src="/vendor/node-snackbar/0.1.16/dist/snackbar.min.js"></script><script>function panguFn () {
+  const applySpacing = () => {
+    if (true) pangu.spacingElementById('article-container')
+    else pangu.autoSpacingPage()
+  }
+  if (typeof pangu === 'object') applySpacing()
+  else {
+    getScript('/vendor/pangu/4.0.7/dist/browser/pangu.min.js')
+      .then(applySpacing)
+  }
+}
+
+function panguInit () {
+  if (true){
+    GLOBAL_CONFIG_SITE.isPost && panguFn()
+  } else {
+    panguFn()
+  }
+}
+
+document.addEventListener('DOMContentLoaded', panguInit)</script><script defer src="/js/search/algolia.js"></script><script>var preloader = {
+  endLoading: () => {
+    document.body.style.overflow = 'auto';
+    document.getElementById('loading-box').classList.add("loaded")
+  },
+  initLoading: () => {
+    document.body.style.overflow = '';
+    document.getElementById('loading-box').classList.remove("loaded")
+
+  }
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', preloader.endLoading, { once: true });
+} else {
+  preloader.endLoading();
+}</script><div class="js-pjax"></div><script defer src="/js/home-scroll-hint.js"></script><script defer="defer" id="ribbon" src="/vendor/butterfly-extsrc/1.1.6/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="false"></script><script defer="defer" src="/vendor/butterfly-extsrc/1.1.6/dist/activate-power-mode.min.js"></script><script>window.addEventListener('load', () => {
+  POWERMODE.colorful = true;
+  POWERMODE.shake = false;
+  POWERMODE.mobile = false;
+  document.body.addEventListener('input', event => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) POWERMODE(event);
+  });
+}, { once: true })
+</script><script id="click-heart" src="/vendor/butterfly-extsrc/1.1.6/dist/click-heart.min.js" async="async" mobile="false"></script><script defer src="/js/busuanzi-display.js?v=2"></script><script defer data-pjax src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

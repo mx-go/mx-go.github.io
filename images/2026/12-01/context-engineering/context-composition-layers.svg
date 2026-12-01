@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="940" viewBox="0 0 1280 940" role="img" aria-labelledby="title desc">
+  <title id="title">上下文的多维构成与稳定性分层</title>
+  <desc id="desc">展示大语言模型上下文的六类核心构成，按稳定性分为系统层、知识层、任务与交互层，并标明提示词工程作为上下文工程子集的边界。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbfdff"/>
+      <stop offset="100%" stop-color="#edf4fb"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#6f8da8" stroke-width="1.8"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="940" rx="26" fill="url(#bg)"/>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <!-- Header -->
+    <text x="64" y="72" fill="#193750" font-size="36" font-weight="700">上下文的多维构成与稳定性分层</text>
+    <text x="64" y="114" fill="#5e7a93" font-size="21">提示词工程聚焦文本指令编写；上下文工程按稳定性统筹完整动态信息环境。</text>
+
+    <!-- Outer frame: Context Engineering scope -->
+    <rect x="64" y="148" width="1152" height="588" rx="22" fill="#ffffff" fill-opacity="0.72" stroke="#c8d9ea" stroke-width="1.5"/>
+    <text x="92" y="186" fill="#2c557e" font-size="19" font-weight="700">上下文工程作用域（Context Engineering · 动态信息环境）</text>
+
+    <!-- Layer 1: System Layer (Most stable) -->
+    <rect x="92" y="206" width="1096" height="162" rx="18" fill="#edf5ff" stroke="#427cc1" stroke-opacity="0.28"/>
+    <text x="122" y="244" fill="#326cb2" font-size="18" font-weight="700">SYSTEM LAYER</text>
+    <text x="122" y="284" fill="#1e3d59" font-size="28" font-weight="700">系统层</text>
+    <text x="122" y="318" fill="#4676aa" font-size="18">最稳定 · 适合缓存复用</text>
+    <path d="M332 230 V344" stroke="#427cc1" stroke-opacity="0.22" stroke-width="1.5"/>
+
+    <!-- Card 1.1: System Instructions -->
+    <rect x="358" y="226" width="254" height="122" rx="14" fill="#ffffff" stroke="#b9d3f0"/>
+    <text x="378" y="260" fill="#1f4568" font-size="21" font-weight="700">1. 系统指令</text>
+    <text x="378" y="292" fill="#526f88" font-size="17">角色设定、行为准则、</text>
+    <text x="378" y="318" fill="#526f88" font-size="17">输出契约与安全边界</text>
+
+    <!-- Card 1.2: Tool Definitions -->
+    <rect x="632" y="226" width="254" height="122" rx="14" fill="#ffffff" stroke="#b9d3f0"/>
+    <text x="652" y="260" fill="#1f4568" font-size="21" font-weight="700">2. 工具定义</text>
+    <text x="652" y="292" fill="#526f88" font-size="17">外部 API / MCP 描述、</text>
+    <text x="652" y="318" fill="#526f88" font-size="17">参数 Schema 与调用约束</text>
+
+    <!-- Card 1.3: Few-shot Examples -->
+    <rect x="906" y="226" width="254" height="122" rx="14" fill="#ffffff" stroke="#b9d3f0"/>
+    <text x="926" y="260" fill="#1f4568" font-size="21" font-weight="700">3. 示例样本</text>
+    <text x="926" y="292" fill="#526f88" font-size="17">Few-shot 正反示例、</text>
+    <text x="926" y="318" fill="#526f88" font-size="17">格式示范与边界对齐</text>
+
+    <!-- Layer 2: Knowledge Layer -->
+    <rect x="92" y="388" width="1096" height="148" rx="18" fill="#edf8f4" stroke="#288d79" stroke-opacity="0.28"/>
+    <text x="122" y="424" fill="#23806d" font-size="18" font-weight="700">KNOWLEDGE LAYER</text>
+    <text x="122" y="464" fill="#1e3d59" font-size="28" font-weight="700">知识层</text>
+    <text x="122" y="498" fill="#328170" font-size="18">相对稳定 · 按需检索注入</text>
+    <path d="M332 412 V512" stroke="#288d79" stroke-opacity="0.22" stroke-width="1.5"/>
+
+    <!-- Card 2.1: External Knowledge -->
+    <rect x="358" y="408" width="802" height="108" rx="14" fill="#ffffff" stroke="#b6dfd3"/>
+    <text x="382" y="444" fill="#1b4d44" font-size="21" font-weight="700">4. 外部知识（RAG 检索与长期记忆）</text>
+    <text x="382" y="478" fill="#4f6f6a" font-size="18">领域文档片段、权威业务规则、跨会话用户偏好与事实证据（须附带来源与版本）。</text>
+
+    <!-- Layer 3: Task & Interaction Layer -->
+    <rect x="92" y="556" width="1096" height="156" rx="18" fill="#fff5e9" stroke="#c07f34" stroke-opacity="0.28"/>
+    <text x="122" y="592" fill="#a86d26" font-size="18" font-weight="700">INTERACTION LAYER</text>
+    <text x="122" y="632" fill="#1e3d59" font-size="28" font-weight="700">任务与交互层</text>
+    <text x="122" y="666" fill="#a67236" font-size="18">高度动态 · 随轮次演化</text>
+    <path d="M332 580 V688" stroke="#c07f34" stroke-opacity="0.22" stroke-width="1.5"/>
+
+    <!-- Card 3.1: Conversation History -->
+    <rect x="358" y="576" width="390" height="116" rx="14" fill="#ffffff" stroke="#ecd1b0"/>
+    <text x="380" y="612" fill="#5e3e1b" font-size="21" font-weight="700">5. 对话历史与运行状态</text>
+    <text x="380" y="644" fill="#6f5a44" font-size="17">多轮问答记录、结构化历史摘要、</text>
+    <text x="380" y="670" fill="#6f5a44" font-size="17">已执行的工具返回结果与中间结论</text>
+
+    <!-- Card 3.2: Current User Input -->
+    <rect x="770" y="576" width="390" height="116" rx="14" fill="#ffffff" stroke="#ecd1b0"/>
+    <text x="792" y="612" fill="#5e3e1b" font-size="21" font-weight="700">6. 当前用户输入</text>
+    <text x="792" y="644" fill="#6f5a44" font-size="17">本轮具体任务请求、目标参数、</text>
+    <text x="792" y="670" fill="#6f5a44" font-size="17">临时补充约束与待处理输入数据</text>
+
+    <!-- Prompt Engineering subset dashed callout pill -->
+    <rect x="920" y="160" width="268" height="34" rx="17" fill="#eef4fc" stroke="#427cc1" stroke-dasharray="5 4"/>
+    <text x="1054" y="182" text-anchor="middle" fill="#2c609c" font-size="15" font-weight="600">提示词工程聚焦指令与示例设计</text>
+
+    <!-- Down Arrow to Context Window -->
+    <path d="M640 738 V780" fill="none" stroke="#6f8da8" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <!-- Bottom Banner -->
+    <rect x="64" y="794" width="1152" height="106" rx="18" fill="#e2ecf7" stroke="#c3d7eb"/>
+    <text x="640" y="838" text-anchor="middle" fill="#1c3c58" font-size="23" font-weight="700">汇总进入本次推理的上下文窗口（Context Window）</text>
+    <text x="640" y="874" text-anchor="middle" fill="#526f88" font-size="19">稳定前缀可借助 Prompt Caching 复用，动态层按每轮任务需要独立更新与裁剪。</text>
+  </g>
+</svg>
