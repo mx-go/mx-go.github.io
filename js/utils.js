@@ -121,6 +121,35 @@ const btf = {
     return result
   },
 
+  formatRuntime: (d, now = new Date()) => {
+    const start = new Date(d)
+    const end = new Date(now)
+    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) return ''
+
+    const startDay = new Date(start.getFullYear(), start.getMonth(), start.getDate())
+    const endDay = new Date(end.getFullYear(), end.getMonth(), end.getDate())
+    if (endDay <= startDay) return '0天'
+
+    let years = endDay.getFullYear() - startDay.getFullYear()
+    let months = endDay.getMonth() - startDay.getMonth()
+    let days = endDay.getDate() - startDay.getDate()
+
+    if (days < 0) {
+      months -= 1
+      const daysInPrevMonth = new Date(endDay.getFullYear(), endDay.getMonth(), 0).getDate()
+      const anchorDay = Math.min(startDay.getDate(), daysInPrevMonth)
+      days = daysInPrevMonth - anchorDay + endDay.getDate()
+    }
+    if (months < 0) {
+      years -= 1
+      months += 12
+    }
+
+    if (years > 0) return `${years}年${months}月${days}天`
+    if (months > 0) return `${months}月${days}天`
+    return `${days}天`
+  },
+
   loadComment: (dom, callback) => {
     if ('IntersectionObserver' in window) {
       const observerItem = new IntersectionObserver((entries) => {
