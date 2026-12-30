@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="940" viewBox="0 0 1280 940" role="img" aria-labelledby="title desc">
+  <title id="title">Harness 工程核心版图：可靠、可控与安全</title>
+  <desc id="desc">按更可靠、更可控、更安全三个维度拆解 Harness 工程的核心能力，展示模型负责推理上限、Harness 守住工程下限的分工。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbfdff"/>
+      <stop offset="100%" stop-color="#edf4fb"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="940" rx="26" fill="url(#bg)"/>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <!-- Header -->
+    <text x="64" y="72" fill="#193750" font-size="36" font-weight="700">Harness 工程核心版图：可靠、可控与安全</text>
+    <text x="64" y="114" fill="#5e7a93" font-size="21">Harness 不是让模型更聪明，而是在真实执行环境中守住智能体的工程下限。</text>
+
+    <!-- Top Equation Banner -->
+    <rect x="64" y="146" width="1152" height="74" rx="16" fill="#e6f0fb" stroke="#bfd6f0"/>
+    <text x="640" y="191" text-anchor="middle" fill="#1b3e63" font-size="23" font-weight="700">Agent = LLM（思维上限：推理与决策） + Harness（工程下限：感知 · 执行 · 记忆 · 安全）</text>
+
+    <!-- Column 1: Reliable -->
+    <rect x="64" y="246" width="364" height="568" rx="20" fill="#edf5ff" stroke="#427cc1" stroke-opacity="0.3"/>
+    <text x="92" y="288" fill="#2d66a8" font-size="17" font-weight="700">PILLAR 01 · RELIABLE</text>
+    <text x="92" y="328" fill="#1c3b57" font-size="28" font-weight="700">更可靠</text>
+    <text x="92" y="360" fill="#46729c" font-size="18" font-weight="600">长链路不崩 · 状态不丢 · 结果可验证</text>
+
+    <rect x="88" y="384" width="316" height="128" rx="14" fill="#ffffff" stroke="#c3daf4"/>
+    <text x="108" y="418" fill="#1f4973" font-size="19" font-weight="700">上下文治理</text>
+    <text x="108" y="448" fill="#526f88" font-size="16">• 渐进式披露、大结果驱逐外置</text>
+    <text x="108" y="474" fill="#526f88" font-size="16">• 压缩前记忆刷盘与摘要压缩</text>
+    <text x="108" y="500" fill="#526f88" font-size="16">• 控制上下文膨胀与信号衰减</text>
+
+    <rect x="88" y="528" width="316" height="128" rx="14" fill="#ffffff" stroke="#c3daf4"/>
+    <text x="108" y="562" fill="#1f4973" font-size="19" font-weight="700">状态与并发韧性</text>
+    <text x="108" y="592" fill="#526f88" font-size="16">• 状态持久化与断点快照恢复</text>
+    <text x="108" y="618" fill="#526f88" font-size="16">• 同会话串行闸门防并发冲突</text>
+    <text x="108" y="644" fill="#526f88" font-size="16">• 异常中断时优雅停机落盘</text>
+
+    <rect x="88" y="672" width="316" height="120" rx="14" fill="#ffffff" stroke="#c3daf4"/>
+    <text x="108" y="706" fill="#1f4973" font-size="19" font-weight="700">外部确定性纠错</text>
+    <text x="108" y="736" fill="#526f88" font-size="16">• 单测 / Schema / 确定性渲染</text>
+    <text x="108" y="762" fill="#526f88" font-size="16">• 结构化报错反哺模型迭代修正</text>
+
+    <!-- Column 2: Controllable -->
+    <rect x="458" y="246" width="364" height="568" rx="20" fill="#edf8f4" stroke="#288d79" stroke-opacity="0.3"/>
+    <text x="486" y="288" fill="#217d6b" font-size="17" font-weight="700">PILLAR 02 · CONTROLLABLE</text>
+    <text x="486" y="328" fill="#1c3b57" font-size="28" font-weight="700">更可控</text>
+    <text x="486" y="360" fill="#2e7c6c" font-size="18" font-weight="600">边界清晰 · 过程透明 · 随时可干预</text>
+
+    <rect x="482" y="384" width="316" height="128" rx="14" fill="#ffffff" stroke="#b9e2d6"/>
+    <text x="502" y="418" fill="#1a5349" font-size="19" font-weight="700">循环熔断与中途纠偏</text>
+    <text x="502" y="448" fill="#4c6e67" font-size="16">• 步数 / 时间 / Token 预算上限</text>
+    <text x="502" y="474" fill="#4c6e67" font-size="16">• 死循环与重复编辑检测</text>
+    <text x="502" y="500" fill="#4c6e67" font-size="16">• 运行中打断与纠偏（Steering）</text>
+
+    <rect x="482" y="528" width="316" height="128" rx="14" fill="#ffffff" stroke="#b9e2d6"/>
+    <text x="502" y="562" fill="#1a5349" font-size="19" font-weight="700">读写隔离与协作编排</text>
+    <text x="502" y="592" fill="#4c6e67" font-size="16">• Plan Mode 隔离调研与写入</text>
+    <text x="502" y="618" fill="#4c6e67" font-size="16">• 主从 Subagent 委派隔离窗口</text>
+    <text x="502" y="644" fill="#4c6e67" font-size="16">• 后台异步消息总线解耦任务</text>
+
+    <rect x="482" y="672" width="316" height="120" rx="14" fill="#ffffff" stroke="#b9e2d6"/>
+    <text x="502" y="706" fill="#1a5349" font-size="19" font-weight="700">全链路可观测性</text>
+    <text x="502" y="736" fill="#4c6e67" font-size="16">• Trace / Span 还原执行因果链</text>
+    <text x="502" y="762" fill="#4c6e67" font-size="16">• 完整审计日志支撑排查与复盘</text>
+
+    <!-- Column 3: Safe -->
+    <rect x="852" y="246" width="364" height="568" rx="20" fill="#fdf2f4" stroke="#be6272" stroke-opacity="0.3"/>
+    <text x="880" y="288" fill="#a84959" font-size="17" font-weight="700">PILLAR 03 · SAFE</text>
+    <text x="880" y="328" fill="#1c3b57" font-size="28" font-weight="700">更安全</text>
+    <text x="880" y="360" fill="#9c4c5a" font-size="18" font-weight="600">最小权限 · 隔离执行 · 高危必审</text>
+
+    <rect x="876" y="384" width="316" height="128" rx="14" fill="#ffffff" stroke="#efccd3"/>
+    <text x="896" y="418" fill="#7c2838" font-size="19" font-weight="700">路径防护与沙箱隔离</text>
+    <text x="896" y="448" fill="#6b4d54" font-size="16">• 抽象文件系统与防穿越校验</text>
+    <text x="896" y="474" fill="#6b4d54" font-size="16">• Docker / E2B 沙箱隔离执行</text>
+    <text x="896" y="500" fill="#6b4d54" font-size="16">• 将误操作与故障锁在边界内</text>
+
+    <rect x="876" y="528" width="316" height="128" rx="14" fill="#ffffff" stroke="#efccd3"/>
+    <text x="896" y="562" fill="#7c2838" font-size="19" font-weight="700">权限治理与凭据透传</text>
+    <text x="896" y="592" fill="#6b4d54" font-size="16">• 工具白/黑名单（默认拒绝）</text>
+    <text x="896" y="618" fill="#6b4d54" font-size="16">• 认证头由服务端上下文透传</text>
+    <text x="896" y="644" fill="#6b4d54" font-size="16">• 防止模型伪造或泄露密钥</text>
+
+    <rect x="876" y="672" width="316" height="120" rx="14" fill="#ffffff" stroke="#efccd3"/>
+    <text x="896" y="706" fill="#7c2838" font-size="19" font-weight="700">人工审批与准入扫描</text>
+    <text x="896" y="736" fill="#6b4d54" font-size="16">• 高危写操作强制 HITL 审批</text>
+    <text x="896" y="762" fill="#6b4d54" font-size="16">• 新技能上线前执行安全扫描</text>
+
+    <!-- Bottom Guardrail Note -->
+    <rect x="64" y="838" width="1152" height="68" rx="16" fill="#e2ecf7" stroke="#c3d7eb"/>
+    <text x="640" y="879" text-anchor="middle" fill="#234563" font-size="20" font-weight="600">核心分界：模型输出只是“操作提案”，能否执行、如何校验与失败恢复均由 Harness 确定性代码决定。</text>
+  </g>
+</svg>
