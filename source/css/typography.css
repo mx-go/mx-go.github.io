@@ -126,10 +126,10 @@ h6 {
 /* Homepage Article Cards */
 #recent-posts > .recent-post-item > .recent-post-info > .article-title {
   font-family: var(--typo-font-display);
-  font-size: 18.5px;
+  font-size: 21px;
   font-weight: 600;
-  line-height: 1.42;
-  letter-spacing: -0.005em;
+  line-height: 1.38;
+  letter-spacing: -0.008em;
   margin-bottom: 0.35rem;
 }
 
@@ -585,7 +585,11 @@ blockquote p {
   font-size: 13px;
 }
 
-/* Pagination & Footer */
+/* Pagination & Compact Global Footer */
+.layout {
+  padding-bottom: 24px;
+}
+
 #pagination .page-number,
 #pagination .extend,
 #pagination .prev-post,
@@ -594,12 +598,46 @@ blockquote p {
 }
 
 #footer-wrap {
-  font-size: 12.5px;
-  line-height: 1.8;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  padding: 12px 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+  font-variant-numeric: tabular-nums;
+}
+
+#footer-wrap a {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+#footer-wrap .copyright + .footer_custom_text:before {
+  content: "\00b7";
+  margin-right: 10px;
+  opacity: 0.65;
+}
+
+@media screen and (max-width: 520px) {
+  #footer-wrap {
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+  }
+
+  #footer-wrap .copyright + .footer_custom_text:before {
+    display: none;
+  }
 }
 
 /* Responsive Mobile Refinements (Keep body >= 14px for comfortable reading) */
 @media screen and (max-width: 768px) {
+  .layout {
+    padding-bottom: 16px;
+  }
+
   body,
   #article-container,
   #post #article-container {
@@ -621,7 +659,8 @@ blockquote p {
   }
 
   #recent-posts > .recent-post-item > .recent-post-info > .article-title {
-    font-size: 16.5px;
+    font-size: 18.5px;
+    line-height: 1.4;
   }
 
   #article-container h1 {

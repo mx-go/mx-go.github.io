@@ -127,6 +127,7 @@ theme_config:
   inject:
     head:
       - '<link rel="stylesheet" href="/css/typography.css">'
+      - '<link rel="stylesheet" href="/css/post-footer.css">'
     bottom:
       - '<script defer src="/js/home-scroll-hint.js"></script>'
 

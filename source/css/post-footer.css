@@ -1,0 +1,448 @@
+/* Post Detail Footer Compact & Clean Redesign
+ * Covers: Tag/Share divider, Reward pill, Prev/Next navigation, Related Posts.
+ * Injected via Butterfly's official `theme_config.inject.head` in `_config.yml`.
+ */
+
+:root {
+  --pf-divider: rgba(15, 23, 42, 0.08);
+  --pf-surface: #f8fafc;
+  --pf-surface-hover: #f1f7fe;
+  --pf-border: rgba(15, 23, 42, 0.085);
+  --pf-border-hover: rgba(73, 177, 245, 0.55);
+  --pf-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --pf-accent: #2b85d3;
+  --pf-accent-strong: #49b1f5;
+  --pf-reward-bg: linear-gradient(135deg, rgba(73, 177, 245, 0.08), rgba(59, 130, 246, 0.13));
+  --pf-reward-border: rgba(73, 177, 245, 0.36);
+  --pf-reward-color: #1d6fb8;
+  --pf-reward-pop-bg: #ffffff;
+  --pf-reward-pop-border: rgba(15, 23, 42, 0.09);
+  --pf-reward-pop-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="dark"] {
+  --pf-divider: rgba(255, 255, 255, 0.08);
+  --pf-surface: rgba(255, 255, 255, 0.035);
+  --pf-surface-hover: rgba(73, 177, 245, 0.1);
+  --pf-border: rgba(255, 255, 255, 0.09);
+  --pf-border-hover: rgba(96, 165, 250, 0.48);
+  --pf-shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.28);
+  --pf-accent: #7cc4fa;
+  --pf-accent-strong: #49b1f5;
+  --pf-reward-bg: rgba(73, 177, 245, 0.12);
+  --pf-reward-border: rgba(96, 165, 250, 0.34);
+  --pf-reward-color: #93c5fd;
+  --pf-reward-pop-bg: #1e242c;
+  --pf-reward-pop-border: rgba(255, 255, 255, 0.12);
+  --pf-reward-pop-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Tighten tag/share bar and frame transition into post footer */
+.layout > #post {
+  padding-bottom: 32px;
+}
+
+#post .tag_share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--pf-divider);
+}
+
+#post .tag_share .post-meta__tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#post .tag_share .post-meta__tags {
+  margin: 0;
+}
+
+#post .tag_share .post_share {
+  float: none;
+  margin: 0 0 0 auto;
+}
+
+/* 1. Reward Module: compact spacing + refined lightweight pill */
+#post .post-reward {
+  margin: 16px 0 0;
+  text-align: center;
+}
+
+#post .post-reward .reward-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 18px;
+  min-height: 32px;
+  border: 1px solid var(--pf-reward-border);
+  border-radius: 999px;
+  background: var(--pf-reward-bg);
+  color: var(--pf-reward-color);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease,
+    box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* Suppress Butterfly's boxy orange .button--animated sweep on the pill */
+#post .post-reward .reward-button.button--animated:before {
+  display: none;
+}
+
+#post .post-reward .reward-button i {
+  font-size: 12.5px;
+  opacity: 0.9;
+}
+
+#post .post-reward .reward-button:hover,
+#post .post-reward:hover > .reward-button {
+  background: var(--pf-accent-strong);
+  border-color: var(--pf-accent-strong);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(73, 177, 245, 0.28);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] #post .post-reward .reward-button:hover,
+[data-theme="dark"] #post .post-reward:hover > .reward-button {
+  background: rgba(73, 177, 245, 0.26);
+  border-color: rgba(124, 196, 250, 0.65);
+  color: #f8fafc;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+#post .post-reward:focus-within > .reward-main {
+  display: block;
+}
+
+#post .post-reward .reward-main {
+  bottom: 36px;
+  padding: 0 0 12px;
+}
+
+#post .post-reward .reward-main .reward-all {
+  position: relative;
+  padding: 12px 10px 10px;
+  border: 1px solid var(--pf-reward-pop-border);
+  border-radius: 10px;
+  background: var(--pf-reward-pop-bg);
+  box-shadow: var(--pf-reward-pop-shadow);
+}
+
+#post .post-reward .reward-main .reward-all:after {
+  bottom: -8px;
+  border-top: 8px solid var(--pf-reward-pop-bg);
+  border-right: 8px solid transparent;
+  border-left: 8px solid transparent;
+}
+
+#post .post-reward .reward-main .reward-all .reward-item img {
+  display: block;
+  width: 128px;
+  height: 128px;
+  padding: 5px;
+  border-radius: 6px;
+  background: #ffffff;
+  filter: none;
+}
+
+#post .post-reward .reward-main .reward-all .reward-item .post-qr-code-desc {
+  padding-top: 6px;
+  width: 128px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--typo-muted);
+}
+
+/* 2. Post Pagination (Prev / Next): low-profile clean cards without cover overlays */
+#pagination.pagination-post {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+  overflow: visible;
+  background: transparent;
+}
+
+#pagination.pagination-post .prev-post,
+#pagination.pagination-post .next-post {
+  float: none;
+  width: auto;
+  min-width: 0;
+}
+
+#pagination.pagination-post .pull-full {
+  grid-column: 1 / -1;
+  width: 100% !important;
+}
+
+#pagination.pagination-post img.prev-cover,
+#pagination.pagination-post img.next-cover {
+  display: none;
+}
+
+#pagination.pagination-post .prev-post a,
+#pagination.pagination-post .next-post a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: auto;
+  min-height: 68px;
+  padding: 12px 16px;
+  border: 1px solid var(--pf-border);
+  border-radius: 8px;
+  background: var(--pf-surface);
+  color: var(--text-highlight-color);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+#pagination.pagination-post .prev-post a:hover,
+#pagination.pagination-post .next-post a:hover {
+  border-color: var(--pf-border-hover);
+  background: var(--pf-surface-hover);
+  box-shadow: var(--pf-shadow-hover);
+  transform: translateY(-1px);
+}
+
+#pagination.pagination-post .prev-post a:before,
+#pagination.pagination-post .next-post a:after {
+  flex: 0 0 auto;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--typo-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+#pagination.pagination-post .prev-post a:before {
+  content: "\2190";
+}
+
+#pagination.pagination-post .next-post a:after {
+  content: "\2192";
+}
+
+#pagination.pagination-post .prev-post a:hover:before {
+  color: var(--pf-accent);
+  transform: translateX(-3px);
+}
+
+#pagination.pagination-post .next-post a:hover:after {
+  color: var(--pf-accent);
+  transform: translateX(3px);
+}
+
+#pagination.pagination-post .pagination-info {
+  position: static;
+  top: auto;
+  padding: 0;
+  width: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  transform: none;
+}
+
+#pagination.pagination-post .prev-post .pagination-info {
+  text-align: left;
+}
+
+#pagination.pagination-post .next-post .pagination-info {
+  text-align: right;
+}
+
+#pagination.pagination-post .prev-post .label,
+#pagination.pagination-post .next-post .label {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--typo-muted);
+  margin-bottom: 3px;
+}
+
+#pagination.pagination-post .prev_info,
+#pagination.pagination-post .next_info {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-highlight-color);
+  transition: color 0.2s ease;
+}
+
+#pagination.pagination-post .prev-post a:hover .prev_info,
+#pagination.pagination-post .next-post a:hover .next_info {
+  color: var(--pf-accent);
+}
+
+/* 3. Related Posts: Plan A compact lightweight cards (no cover-text overlay) */
+#post .relatedPosts {
+  margin-top: 22px;
+}
+
+#post .relatedPosts > .headline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-highlight-color);
+}
+
+#post .relatedPosts > .headline i {
+  font-size: 13.5px;
+  color: var(--pf-accent);
+}
+
+#post .relatedPosts > .relatedPosts-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+#post .relatedPosts > .relatedPosts-list > div {
+  position: relative;
+  display: flex;
+  margin: 0;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  background: transparent;
+  vertical-align: top;
+}
+
+#post .relatedPosts > .relatedPosts-list > div > a {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 82px;
+  padding: 12px 14px;
+  border: 1px solid var(--pf-border);
+  border-radius: 8px;
+  background: var(--pf-surface);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+#post .relatedPosts > .relatedPosts-list > div > a:hover {
+  border-color: var(--pf-border-hover);
+  background: var(--pf-surface-hover);
+  box-shadow: var(--pf-shadow-hover);
+  transform: translateY(-1px);
+}
+
+/* Remove dark-masked cover image overlay */
+#post .relatedPosts > .relatedPosts-list .cover {
+  display: none;
+}
+
+/* Reorder content cleanly: title first, muted date below */
+#post .relatedPosts > .relatedPosts-list .content {
+  position: static;
+  top: auto;
+  padding: 0;
+  width: 100%;
+  flex: 1 1 auto;
+  transform: none;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+}
+
+#post .relatedPosts > .relatedPosts-list .content .title {
+  color: var(--text-highlight-color);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  -webkit-line-clamp: 2;
+  transition: color 0.2s ease;
+}
+
+#post .relatedPosts > .relatedPosts-list > div > a:hover .content .title {
+  color: var(--pf-accent);
+}
+
+#post .relatedPosts > .relatedPosts-list .content .date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--typo-muted);
+  font-size: 11.5px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+#post .relatedPosts > .relatedPosts-list .content .date i {
+  font-size: 11px;
+  opacity: 0.82;
+}
+
+/* Responsive adjustments for tablet & mobile */
+@media screen and (max-width: 768px) {
+  #post .tag_share {
+    padding-bottom: 12px;
+  }
+
+  #post .post-reward {
+    margin-top: 14px;
+  }
+
+  #pagination.pagination-post {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  #pagination.pagination-post .prev-post a,
+  #pagination.pagination-post .next-post a {
+    min-height: 62px;
+    padding: 10px 14px;
+  }
+
+  #pagination.pagination-post .prev_info,
+  #pagination.pagination-post .next_info {
+    font-size: 13px;
+  }
+
+  #post .relatedPosts {
+    margin-top: 18px;
+  }
+
+  #post .relatedPosts > .headline {
+    font-size: 14.5px;
+    margin-bottom: 8px;
+  }
+
+  #post .relatedPosts > .relatedPosts-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  #post .relatedPosts > .relatedPosts-list > div > a {
+    min-height: 0;
+    padding: 10px 12px;
+  }
+
+  #post .relatedPosts > .relatedPosts-list .content {
+    gap: 5px;
+  }
+}
