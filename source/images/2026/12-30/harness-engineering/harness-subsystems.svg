@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" role="img" aria-labelledby="title desc">
+  <title id="title">Harness 五大核心子系统与两大基础保障</title>
+  <desc id="desc">运行时引擎位于中心，分别双向协调工具层、模型集成与输出治理、记忆子系统与编排引擎；工具层连接外部环境，模型集成与输出治理连接大语言模型；安全层和可观测性层作为两大基础保障贯穿全部子系统。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbfdff"/>
+      <stop offset="100%" stop-color="#edf4fb"/>
+    </linearGradient>
+    <marker id="arrowEnd" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#5e7f9e" stroke-width="1.8"/>
+    </marker>
+    <marker id="arrowStart" markerWidth="9" markerHeight="9" refX="1" refY="4.5" orient="auto">
+      <path d="M8 1 L1 4.5 L8 8" fill="none" stroke="#5e7f9e" stroke-width="1.8"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="860" rx="26" fill="url(#bg)"/>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <!-- Header -->
+    <text x="64" y="72" fill="#193750" font-size="36" font-weight="700">Harness 五大核心子系统与两大基础保障</text>
+    <text x="64" y="114" fill="#5e7a93" font-size="21">运行时引擎居中调度，左连外部真实环境、右接大语言模型，安全与可观测性贯穿全链路。</text>
+
+    <!-- Main Harness Container -->
+    <rect x="260" y="148" width="760" height="670" rx="22" fill="#ffffff" fill-opacity="0.82" stroke="#c4d7ea" stroke-width="1.8"/>
+    <text x="640" y="186" text-anchor="middle" fill="#1d446b" font-size="22" font-weight="700">Harness 系统框架</text>
+    <text x="640" y="214" text-anchor="middle" fill="#5f7b94" font-size="16">五大核心子系统</text>
+
+    <!-- Left External Box: External Environment -->
+    <rect x="44" y="238" width="164" height="148" rx="18" fill="#f3f8f6" stroke="#85bca8" stroke-width="1.6"/>
+    <text x="126" y="280" text-anchor="middle" fill="#1c5b4c" font-size="22" font-weight="700">外部环境</text>
+    <text x="126" y="314" text-anchor="middle" fill="#4d7369" font-size="16">API · 数据库</text>
+    <text x="126" y="342" text-anchor="middle" fill="#4d7369" font-size="16">文件系统 · Shell</text>
+    <text x="126" y="368" text-anchor="middle" fill="#5f8278" font-size="14">（真实副作用边界）</text>
+
+    <!-- Right External Box: LLM -->
+    <rect x="1072" y="238" width="164" height="148" rx="18" fill="#f5f2ff" stroke="#9e8fe0" stroke-width="1.6"/>
+    <text x="1154" y="280" text-anchor="middle" fill="#4c3a9c" font-size="22" font-weight="700">大语言模型</text>
+    <text x="1154" y="314" text-anchor="middle" fill="#63558f" font-size="16">理解 · 推理</text>
+    <text x="1154" y="342" text-anchor="middle" fill="#63558f" font-size="16">规划 · 生成</text>
+    <text x="1154" y="368" text-anchor="middle" fill="#77699e" font-size="14">（概率输出引擎）</text>
+
+    <!-- Subsystem 2: Tool Layer -->
+    <rect x="292" y="238" width="332" height="118" rx="16" fill="#edf8f4" stroke="#288d79" stroke-opacity="0.38"/>
+    <text x="458" y="282" text-anchor="middle" fill="#1b5448" font-size="22" font-weight="700">2. 工具层</text>
+    <text x="458" y="316" text-anchor="middle" fill="#466c64" font-size="17">注册 · 发现 · 参数/权限校验</text>
+    <text x="458" y="342" text-anchor="middle" fill="#5a7c75" font-size="15">沙箱执行 · 结果标准化</text>
+
+    <!-- Subsystem 4: Model Integration & Output Governance -->
+    <rect x="656" y="238" width="332" height="118" rx="16" fill="#f4f1ff" stroke="#6c58c9" stroke-opacity="0.38"/>
+    <text x="822" y="282" text-anchor="middle" fill="#493796" font-size="22" font-weight="700">4. 模型集成与输出治理</text>
+    <text x="822" y="316" text-anchor="middle" fill="#5c5182" font-size="17">模型抽象 · 提示词 · 输出解析</text>
+    <text x="822" y="342" text-anchor="middle" fill="#6d6391" font-size="15">结构化校验 · 幻觉检测与兜底</text>
+
+    <!-- Horizontal bidirectional arrows to external boxes -->
+    <path d="M214 297 H286" fill="none" stroke="#5e7f9e" stroke-width="2.6" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
+    <path d="M994 297 H1066" fill="none" stroke="#5e7f9e" stroke-width="2.6" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
+
+    <!-- Subsystem 1: Runtime Engine (Center Hub) -->
+    <rect x="292" y="408" width="696" height="112" rx="18" fill="#dcebff" stroke="#2563eb" stroke-width="2.2"/>
+    <text x="640" y="454" text-anchor="middle" fill="#143b70" font-size="25" font-weight="700">1. 运行时引擎（核心调度中枢）</text>
+    <text x="640" y="492" text-anchor="middle" fill="#2d578c" font-size="18">智能体执行循环 · 状态机与断点快照 · 消息编排 · 异步与超时中断</text>
+
+    <!-- Vertical bidirectional arrows between top row and center hub -->
+    <path d="M458 362 V402" fill="none" stroke="#5e7f9e" stroke-width="2.6" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
+    <path d="M822 362 V402" fill="none" stroke="#5e7f9e" stroke-width="2.6" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
+
+    <!-- Subsystem 3: Memory Subsystem -->
+    <rect x="292" y="572" width="332" height="112" rx="16" fill="#fff6eb" stroke="#c78332" stroke-opacity="0.38"/>
+    <text x="458" y="614" text-anchor="middle" fill="#6b4416" font-size="22" font-weight="700">3. 记忆子系统</text>
+    <text x="458" y="646" text-anchor="middle" fill="#755c3e" font-size="17">工作记忆 · 短期记忆 · 长期记忆</text>
+    <text x="458" y="670" text-anchor="middle" fill="#876f52" font-size="15">检索 · 刷盘 · 摘要压缩与遗忘</text>
+
+    <!-- Subsystem 5: Orchestration Engine -->
+    <rect x="656" y="572" width="332" height="112" rx="16" fill="#eef5ff" stroke="#427cc1" stroke-opacity="0.38"/>
+    <text x="822" y="614" text-anchor="middle" fill="#1e4976" font-size="22" font-weight="700">5. 编排引擎</text>
+    <text x="822" y="646" text-anchor="middle" fill="#4f6d88" font-size="17">工作流 · 多智能体 · 依赖管理</text>
+    <text x="822" y="670" text-anchor="middle" fill="#637e96" font-size="15">子任务分配 · 聚合与故障恢复</text>
+
+    <!-- Vertical bidirectional arrows between center hub and bottom row -->
+    <path d="M458 526 V566" fill="none" stroke="#5e7f9e" stroke-width="2.6" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
+    <path d="M822 526 V566" fill="none" stroke="#5e7f9e" stroke-width="2.6" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
+
+    <!-- Divider line inside Harness container -->
+    <path d="M292 706 H988" stroke="#c8d9ea" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="640" y="730" text-anchor="middle" fill="#526f88" font-size="16" font-weight="600">两大基础保障（贯穿上述全部子系统）</text>
+
+    <!-- Cross-cutting 6: Security Layer -->
+    <rect x="292" y="744" width="332" height="58" rx="12" fill="#fceff1" stroke="#dfafb7"/>
+    <text x="458" y="771" text-anchor="middle" fill="#8f293b" font-size="19" font-weight="700">6. 安全层</text>
+    <text x="458" y="793" text-anchor="middle" fill="#7a4c55" font-size="14">分级权限 · 沙箱隔离 · 注入防护 · 审计</text>
+
+    <!-- Cross-cutting 7: Observability Layer -->
+    <rect x="656" y="744" width="332" height="58" rx="12" fill="#eef6fc" stroke="#b6d2eb"/>
+    <text x="822" y="771" text-anchor="middle" fill="#21507a" font-size="19" font-weight="700">7. 可观测性层</text>
+    <text x="822" y="793" text-anchor="middle" fill="#4f6d88" font-size="14">结构化日志 · 全链路 Trace · 性能指标</text>
+  </g>
+</svg>

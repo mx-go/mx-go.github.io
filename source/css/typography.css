@@ -1,0 +1,673 @@
+/* Global CJK + Latin Typography & Compact Visual Hierarchy
+ * Injected via Butterfly's official `theme_config.inject.head` in `_config.yml`.
+ * Keeps Butterfly's `html { font-size: 20px }` intact to avoid breaking `rem` layout dimensions.
+ */
+
+:root {
+  --typo-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Noto Sans SC",
+    "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --typo-font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Noto Sans SC",
+    "Microsoft YaHei", sans-serif;
+  --typo-font-mono: "JetBrains Mono", "SF Mono", "Fira Code", "Cascadia Code",
+    Menlo, Monaco, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
+
+  --global-font-size: 14px;
+  --font-color: #2c3540;
+  --text-highlight-color: #16202e;
+  --typo-muted: #64748b;
+  --typo-code-bg: rgba(15, 23, 42, 0.055);
+  --typo-code-fg: #c24162;
+  --blockquote-color: #526071;
+  --blockquote-bg: rgba(59, 130, 246, 0.055);
+  --toc-link-color: #526071;
+}
+
+[data-theme="dark"] {
+  --font-color: rgba(235, 240, 248, 0.84);
+  --text-highlight-color: rgba(248, 250, 252, 0.94);
+  --typo-muted: rgba(186, 198, 214, 0.68);
+  --typo-code-bg: rgba(255, 255, 255, 0.09);
+  --typo-code-fg: #f48ca3;
+  --blockquote-color: rgba(215, 224, 236, 0.78);
+  --blockquote-bg: rgba(255, 255, 255, 0.045);
+  --toc-link-color: rgba(203, 213, 225, 0.72);
+}
+
+/* Base rendering & micro-typography */
+body {
+  font-family: var(--typo-font-sans);
+  font-size: var(--global-font-size);
+  line-height: 1.75;
+  letter-spacing: 0.012em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--typo-font-display);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+/* Top Navigation Bar */
+#nav {
+  font-size: 14.5px;
+}
+
+#nav #site-name {
+  font-family: var(--typo-font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+#nav .menus_item .site-page,
+#nav #search-button .site-page {
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+#nav .menus_item_child li a {
+  font-size: 13px;
+}
+
+/* Hero & Page Headers */
+#page-header #site-title {
+  font-family: var(--typo-font-display);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+
+#page-header #site-subtitle {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+}
+
+@media screen and (min-width: 768px) {
+  #page-header #site-title {
+    font-size: 32px;
+  }
+
+  #page-header #site-subtitle {
+    font-size: 18px;
+  }
+}
+
+#page-header.not-home-page #page-site-info #site-title {
+  font-size: 25px;
+}
+
+#post-info .post-title {
+  font-family: var(--typo-font-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+}
+
+#post-info #post-meta {
+  font-size: 12.5px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Homepage Article Cards */
+#recent-posts > .recent-post-item > .recent-post-info > .article-title {
+  font-family: var(--typo-font-display);
+  font-size: 18.5px;
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+  margin-bottom: 0.35rem;
+}
+
+#recent-posts > .recent-post-item > .recent-post-info > .article-meta-wrap {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--typo-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#recent-posts > .recent-post-item > .recent-post-info > .content {
+  font-size: 13.5px;
+  line-height: 1.72;
+  margin-top: 0.45rem;
+}
+
+/* Article Body Typography (overrides `#post #article-container` 16px / 1.9 in experience.styl) */
+#article-container,
+#post #article-container {
+  font-size: 14.5px;
+  line-height: 1.76;
+  letter-spacing: 0.015em;
+}
+
+#article-container p,
+#post #article-container p {
+  margin: 0 0 0.85em;
+}
+
+#article-container strong,
+#article-container b {
+  font-weight: 600;
+  color: var(--text-highlight-color);
+}
+
+/* Article Headings (Harmonized with Butterfly's beautify() prefix icon) */
+#article-container h1,
+#article-container h2,
+#article-container h3,
+#article-container h4,
+#article-container h5,
+#article-container h6 {
+  font-weight: 600;
+  color: var(--text-highlight-color);
+}
+
+#article-container h1 {
+  font-size: 21.5px;
+  line-height: 1.4;
+  margin: 1.65em 0 0.72em;
+  padding-bottom: 0.32em;
+  border-bottom: 1px solid var(--light-grey);
+}
+
+#article-container h2 {
+  font-size: 18px;
+  line-height: 1.42;
+  margin: 1.45em 0 0.62em;
+}
+
+#article-container h3 {
+  font-size: 15.5px;
+  line-height: 1.45;
+  margin: 1.25em 0 0.5em;
+}
+
+#article-container h4 {
+  font-size: 14.5px;
+  line-height: 1.5;
+  margin: 1.05em 0 0.45em;
+}
+
+#article-container h5 {
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 0.95em 0 0.4em;
+}
+
+#article-container h6 {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0.9em 0 0.35em;
+  color: var(--typo-muted);
+}
+
+#article-container.post-content h1,
+#article-container.post-content h2,
+#article-container.post-content h3,
+#article-container.post-content h4,
+#article-container.post-content h5,
+#article-container.post-content h6 {
+  padding-left: 1.35em;
+}
+
+#article-container.post-content h1:hover,
+#article-container.post-content h2:hover,
+#article-container.post-content h3:hover,
+#article-container.post-content h4:hover,
+#article-container.post-content h5:hover,
+#article-container.post-content h6:hover {
+  padding-left: 1.5em;
+}
+
+#article-container.post-content h1:before,
+#article-container.post-content h2:before,
+#article-container.post-content h3:before,
+#article-container.post-content h4:before,
+#article-container.post-content h5:before,
+#article-container.post-content h6:before {
+  top: 50%;
+  margin-left: -1.35em;
+  transform: translateY(-50%);
+  font-size: 0.72em;
+  opacity: 0.85;
+}
+
+#article-container.post-content h1:before {
+  top: calc(50% - 0.16em);
+}
+
+/* Lists aligned cleanly with compact 1.78 line-height */
+#article-container.post-content ul > li:not(.tab),
+#article-container.post-content ol > li:not(.tab) {
+  margin: 0.24em 0;
+  line-height: 1.76;
+}
+
+#article-container.post-content ol > li:not(.tab):before {
+  margin-top: 0.34em;
+  font-size: 0.8em;
+}
+
+#article-container.post-content ul > li:not(.tab):before {
+  top: 0.76em;
+}
+
+/* Blockquote */
+#article-container blockquote,
+blockquote {
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  border-left: 3px solid #49b1f5;
+  border-radius: 0 6px 6px 0;
+  font-size: 13.5px;
+  line-height: 1.72;
+}
+
+blockquote p {
+  padding: 0.2em 0;
+}
+
+/* Tables (scoped away from Hexo's figure.highlight code-block table) */
+#article-container .table-wrap {
+  margin: 0.9em 0 1.15em;
+}
+
+#article-container .table-wrap > table,
+#article-container > table {
+  font-size: 13px;
+  line-height: 1.62;
+  letter-spacing: 0.005em;
+}
+
+#article-container .table-wrap > table th,
+#article-container > table th {
+  font-weight: 600;
+  color: var(--text-highlight-color);
+  padding: 0.52em 0.78em;
+}
+
+#article-container .table-wrap > table td,
+#article-container > table td {
+  padding: 0.48em 0.78em;
+}
+
+/* Inline Code & Fenced Code Blocks */
+#article-container pre,
+#article-container code {
+  font-family: var(--typo-font-mono) !important;
+  letter-spacing: 0;
+}
+
+#article-container :not(pre) > code {
+  font-size: 0.875em;
+  padding: 0.14em 0.4em;
+  border-radius: 4px;
+  background: var(--typo-code-bg);
+  color: var(--typo-code-fg);
+  vertical-align: baseline;
+}
+
+#article-container h1 code,
+#article-container h2 code,
+#article-container h3 code,
+#article-container h4 code,
+#article-container h5 code,
+#article-container h6 code {
+  font-size: 0.9em !important;
+}
+
+#article-container pre,
+#article-container figure.highlight,
+#article-container figure.highlight pre,
+#article-container figure.highlight code,
+#article-container figure.highlight table {
+  font-size: 12.5px;
+  line-height: 1.62;
+}
+
+#article-container .highlight-tools {
+  font-size: 12px;
+  height: 2.35em;
+}
+
+#article-container .highlight-tools .code-lang {
+  font-size: 1em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+#article-container figure.highlight figcaption,
+#article-container figure.highlight .caption,
+#article-container .code-expand-btn {
+  font-size: 12px;
+}
+
+/* Post Footer Meta: Tags, Copyright, Related Posts, Comments */
+#post .tag_share .post-meta__tags {
+  font-size: 12px;
+  padding: 0.08rem 0.55rem;
+}
+
+#post .post-copyright {
+  font-size: 12.5px;
+  line-height: 1.72;
+  border-radius: 6px;
+}
+
+.relatedPosts > .headline,
+#post-comment .comment-head {
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.relatedPosts > .relatedPosts-list .content .title {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Sidebar & TOC */
+#aside-content .card-widget {
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+#aside-content .item-headline {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#aside-content .card-info .author-info__name {
+  font-family: var(--typo-font-display);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#aside-content .card-info .author-info__description {
+  font-size: 12.5px;
+  color: var(--typo-muted);
+  margin-top: 0.1rem;
+}
+
+#aside-content .card-info .card-info-data > .card-info-data-item a .headline {
+  font-size: 12px;
+  color: var(--typo-muted);
+}
+
+#aside-content .card-info .card-info-data > .card-info-data-item a .length-num {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 0.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#aside-content .aside-list > .aside-list-item .content > .title,
+#aside-content .aside-list > .aside-list-item .content > .comment {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#aside-content .aside-list > .aside-list-item .content > time,
+#aside-content .aside-list > .aside-list-item .content > .name {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+#aside-content .card-webinfo .webinfo-item {
+  font-size: 13px;
+  line-height: 1.85;
+  font-variant-numeric: tabular-nums;
+}
+
+#aside-content #card-toc .toc-content {
+  font-size: 12.5px;
+  line-height: 1.58;
+}
+
+#aside-content #card-toc .toc-content .toc-link {
+  padding: 0.22em 0.42em;
+  border-radius: 4px;
+}
+
+#aside-content #card-toc .toc-content .toc-number {
+  font-variant-numeric: tabular-nums;
+}
+
+#aside-content #card-toc .toc-content .toc-toggle {
+  height: 1.65em;
+}
+
+#aside-content #card-toc .toc-content:before {
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile Drawer Sidebar */
+#sidebar #sidebar-menus .menus_items .site-page {
+  font-size: 14px;
+}
+
+#sidebar #sidebar-menus .site-data .data-item .data-item-link > a > .headline {
+  font-size: 12.5px;
+}
+
+#sidebar #sidebar-menus .site-data .data-item .data-item-link > a > .length-num {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+/* Archives Directory Page */
+.archive-directory .archive-eyebrow {
+  font-size: 12px;
+}
+
+.archive-directory .archive-intro h2 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.archive-directory .archive-description {
+  font-size: 13.5px;
+  line-height: 1.72;
+}
+
+.archive-directory .archive-stats dt {
+  font-size: 12px;
+}
+
+.archive-directory .archive-stats dd {
+  font-size: 22px;
+}
+
+.archive-directory .archive-years a {
+  font-size: 13px;
+  min-height: 34px;
+  padding: 0.2rem 0.65rem;
+}
+
+.archive-directory .archive-year-count {
+  font-size: 11.5px;
+}
+
+.archive-directory .archive-scope h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.archive-directory .archive-scope p {
+  font-size: 12.5px;
+}
+
+.archive-directory .archive-year-heading h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.archive-directory .archive-year-heading > span {
+  font-size: 12px;
+}
+
+.archive-directory .archive-entry-date {
+  font-size: 12.5px;
+}
+
+.archive-directory .archive-entry-title {
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.62;
+}
+
+.archive-directory .archive-entry-category {
+  font-size: 12px;
+}
+
+/* Tags Directory Page */
+.tag-index h1 {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.tag-index .tag-index-total {
+  font-size: 15px;
+}
+
+.tag-index .tag-index-description,
+.tag-index .tag-popular-link {
+  font-size: 13.5px;
+}
+
+.tag-index .tag-index-section-heading h2 {
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.tag-index .tag-index-item {
+  font-size: 13px;
+}
+
+/* Categories Directory Page */
+.category-directory h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.category-directory .category-directory-description {
+  font-size: 13.5px;
+}
+
+.category-directory .category-directory-stats dd {
+  font-size: 22px;
+}
+
+.category-directory .category-card-title h2 {
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.category-directory .category-card-total strong {
+  font-size: 18px;
+}
+
+.category-directory .category-topics a {
+  font-size: 13px;
+}
+
+/* Pagination & Footer */
+#pagination .page-number,
+#pagination .extend,
+#pagination .prev-post,
+#pagination .next-post {
+  font-size: 13px;
+}
+
+#footer-wrap {
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+/* Responsive Mobile Refinements (Keep body >= 14px for comfortable reading) */
+@media screen and (max-width: 768px) {
+  body,
+  #article-container,
+  #post #article-container {
+    font-size: 14px;
+    line-height: 1.74;
+  }
+
+  #post-info .post-title {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  #post-info #post-meta {
+    font-size: 12px;
+  }
+
+  #page-header.not-home-page #page-site-info #site-title {
+    font-size: 20px;
+  }
+
+  #recent-posts > .recent-post-item > .recent-post-info > .article-title {
+    font-size: 16.5px;
+  }
+
+  #article-container h1 {
+    font-size: 19px;
+  }
+
+  #article-container h2 {
+    font-size: 16.5px;
+  }
+
+  #article-container h3 {
+    font-size: 15px;
+  }
+
+  #article-container h4 {
+    font-size: 14px;
+  }
+
+  #article-container pre,
+  #article-container figure.highlight,
+  #article-container figure.highlight pre,
+  #article-container figure.highlight code,
+  #article-container figure.highlight table {
+    font-size: 12px;
+    line-height: 1.58;
+  }
+
+  #article-container .table-wrap > table,
+  #article-container > table {
+    font-size: 12.5px;
+  }
+
+  .archive-directory .archive-intro h2 {
+    font-size: 20px;
+  }
+
+  .archive-directory .archive-stats dd {
+    font-size: 19px;
+  }
+
+  .archive-directory .archive-entry-title {
+    font-size: 14px;
+  }
+
+  .tag-index h1,
+  .category-directory h1 {
+    font-size: 21px;
+  }
+}

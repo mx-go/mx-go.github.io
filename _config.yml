@@ -120,11 +120,13 @@ tag_generator:
 ## snippet butterfly
 theme: butterfly
 
-# 首页加载后的滚动提示，独立于主题源码。
+# 首页加载后的滚动提示与全站精细排版样式，独立于主题源码。
 theme_config:
   baidu_analytics: ''
   background: ''
   inject:
+    head:
+      - '<link rel="stylesheet" href="/css/typography.css">'
     bottom:
       - '<script defer src="/js/home-scroll-hint.js"></script>'
 
