@@ -1,0 +1,181 @@
+/* Global List Pagination Redesign (Home / Archives / Categories / Tags)
+ * Scoped to `#pagination:not(.pagination-post)` so post prev/next cards remain untouched.
+ * Injected via Butterfly's official `theme_config.inject.head` in `_config.yml`.
+ */
+
+:root {
+  --pg-bg: var(--card-bg, #ffffff);
+  --pg-bg-hover: #f1f7fe;
+  --pg-border: rgba(15, 23, 42, 0.09);
+  --pg-border-hover: rgba(73, 177, 245, 0.55);
+  --pg-color: #475569;
+  --pg-muted: #94a3b8;
+  --pg-accent: #2b85d3;
+  --pg-accent-strong: #49b1f5;
+  --pg-shadow: 0 2px 6px rgba(15, 23, 42, 0.045);
+  --pg-shadow-hover: 0 4px 12px rgba(73, 177, 245, 0.16);
+  --pg-active-bg: linear-gradient(135deg, #49b1f5, #2e93e6);
+  --pg-active-shadow: 0 4px 12px rgba(73, 177, 245, 0.34);
+}
+
+[data-theme="dark"] {
+  --pg-bg: rgba(255, 255, 255, 0.045);
+  --pg-bg-hover: rgba(73, 177, 245, 0.15);
+  --pg-border: rgba(255, 255, 255, 0.1);
+  --pg-border-hover: rgba(124, 196, 250, 0.52);
+  --pg-color: rgba(226, 232, 240, 0.84);
+  --pg-muted: rgba(148, 163, 184, 0.65);
+  --pg-accent: #7cc4fa;
+  --pg-accent-strong: #49b1f5;
+  --pg-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  --pg-shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --pg-active-bg: linear-gradient(135deg, #3b9ef0, #2579d1);
+  --pg-active-shadow: 0 4px 14px rgba(59, 158, 240, 0.32);
+}
+
+/* Override Butterfly's overflow:hidden so active glow and hover elevation never clip */
+#pagination:not(.pagination-post) {
+  overflow: visible;
+  margin: 24px 0 6px;
+}
+
+#pagination:not(.pagination-post) .pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#pagination:not(.pagination-post) .pagination .page-number,
+#pagination:not(.pagination-post) .pagination .extend {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--pg-border);
+  border-radius: 9px;
+  background: var(--pg-bg);
+  color: var(--pg-color);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--pg-shadow);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+#pagination:not(.pagination-post) .pagination .extend {
+  padding: 0;
+  width: 36px;
+}
+
+#pagination:not(.pagination-post) .pagination .extend i {
+  font-size: 12px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+/* Hover & keyboard focus feedback */
+#pagination:not(.pagination-post) .pagination a.page-number:hover,
+#pagination:not(.pagination-post) .pagination a.extend:hover {
+  border-color: var(--pg-border-hover);
+  background: var(--pg-bg-hover);
+  color: var(--pg-accent);
+  box-shadow: var(--pg-shadow-hover);
+  transform: translateY(-1px);
+}
+
+#pagination:not(.pagination-post) .pagination a.extend.prev:hover i {
+  transform: translateX(-1.5px);
+}
+
+#pagination:not(.pagination-post) .pagination a.extend.next:hover i {
+  transform: translateX(1.5px);
+}
+
+#pagination:not(.pagination-post) .pagination a.page-number:focus-visible,
+#pagination:not(.pagination-post) .pagination a.extend:focus-visible {
+  outline: 2px solid var(--pg-accent-strong);
+  outline-offset: 2px;
+}
+
+/* Active current page */
+#pagination:not(.pagination-post) .pagination .page-number.current {
+  border-color: transparent;
+  background: var(--pg-active-bg);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: var(--pg-active-shadow);
+  cursor: default;
+}
+
+/* Optically centered ellipsis (replaces baseline-sinking &hellip; visually while keeping DOM text) */
+#pagination:not(.pagination-post) .pagination .space {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 36px;
+  margin: 0 -2px;
+  color: var(--pg-muted);
+  font-size: 0;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+#pagination:not(.pagination-post) .pagination .space:after {
+  content: "\00b7\00b7\00b7";
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1;
+  transform: translateX(1px);
+}
+
+/* Keep pagination compact and centered on mobile without overflow */
+@media screen and (max-width: 768px) {
+  #pagination:not(.pagination-post) {
+    margin: 18px 0 4px;
+  }
+
+  #pagination:not(.pagination-post) .pagination {
+    gap: 6px;
+  }
+
+  #pagination:not(.pagination-post) .pagination .page-number,
+  #pagination:not(.pagination-post) .pagination .extend {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  #pagination:not(.pagination-post) .pagination .extend {
+    padding: 0;
+    width: 32px;
+  }
+
+  #pagination:not(.pagination-post) .pagination .extend i {
+    font-size: 11px;
+  }
+
+  #pagination:not(.pagination-post) .pagination .space {
+    min-width: 16px;
+    height: 32px;
+    margin: 0 -2px;
+  }
+
+  #pagination:not(.pagination-post) .pagination .space:after {
+    font-size: 14px;
+    letter-spacing: 1.5px;
+  }
+}
