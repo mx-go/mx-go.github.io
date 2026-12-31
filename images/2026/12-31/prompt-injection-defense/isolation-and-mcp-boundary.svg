@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">间接注入核心机制：控制流/数据流分离与 MCP 外层身份硬透传</title>
+  <desc id="desc">左侧展示如何先依据可信意图锁定执行计划、在读取不可信外部数据时回收工具权限；右侧展示工具网关如何忽略模型填写的身份参数、强制采用外层透传上下文并执行资源归属校验与 HITL 审批。</desc>
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbfdff"/>
+      <stop offset="100%" stop-color="#eef4fb"/>
+    </linearGradient>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="720" rx="24" fill="url(#bg2)"/>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <text x="52" y="60" fill="#17324d" font-size="30" font-weight="700">两道关键隔离边界：控制流/数据流分离 与 MCP 身份硬透传</text>
+    <text x="52" y="94" fill="#5a7590" font-size="17">左：隔离不可信文本对执行计划的影响 · 右：切断模型伪造身份参数引发的越权执行</text>
+
+    <!-- LEFT PANEL: Control Flow vs Data Flow Isolation -->
+    <rect x="52" y="122" width="568" height="546" rx="20" fill="#f0f7ff" stroke="#90cdf4" stroke-width="1.5"/>
+    <text x="78" y="160" fill="#2b6cb0" font-size="15" font-weight="700">MECHANISM A · LAYER 02</text>
+    <text x="78" y="190" fill="#1a365d" font-size="22" font-weight="700">控制流与数据流分离（先定计划，再填数据）</text>
+
+    <!-- Trusted user intent -->
+    <rect x="78" y="216" width="246" height="82" rx="12" fill="#ffffff" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="96" y="246" fill="#2b6cb0" font-size="16" font-weight="700">可信用户意图</text>
+    <text x="96" y="272" fill="#4a5568" font-size="14">“总结该工单并草拟回复”</text>
+
+    <!-- Untrusted external data -->
+    <rect x="348" y="216" width="246" height="82" rx="12" fill="#fff5f5" stroke="#fc8181" stroke-width="1.5"/>
+    <text x="366" y="246" fill="#c53030" font-size="16" font-weight="700">不可信外部数据（含注入）</text>
+    <text x="366" y="272" fill="#742a2a" font-size="14">&lt;untrusted_data_9f3a&gt; 包裹</text>
+
+    <line x1="201" y1="298" x2="201" y2="338" stroke="#2b6cb0" stroke-width="2.2" marker-end="url(#arrB)"/>
+    <line x1="471" y1="298" x2="471" y2="338" stroke="#c53030" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrR)"/>
+
+    <!-- Plan Stage -->
+    <rect x="78" y="342" width="246" height="128" rx="14" fill="#ebf8ff" stroke="#3182ce" stroke-width="1.8"/>
+    <text x="96" y="374" fill="#1a365d" font-size="17" font-weight="700">规划阶段（锁定控制流）</text>
+    <text x="96" y="398" fill="#2c5282" font-size="13.5" font-weight="600">Plan-Then-Execute</text>
+    <text x="96" y="424" fill="#4a5568" font-size="14">• 仅看可信意图定工具白名单</text>
+    <text x="96" y="448" fill="#4a5568" font-size="14">• 不直接读原始外部脏文本</text>
+
+    <!-- Read-only Data Processing Stage -->
+    <rect x="348" y="342" width="246" height="128" rx="14" fill="#fefcbf" stroke="#d69e2e" stroke-width="1.8"/>
+    <text x="366" y="374" fill="#744210" font-size="17" font-weight="700">数据处理阶段（零工具权限）</text>
+    <text x="366" y="398" fill="#975a16" font-size="13.5" font-weight="600">纯只读抽取 / 摘要</text>
+    <text x="366" y="424" fill="#744210" font-size="14">• 专职解析与摘要外部脏文本</text>
+    <text x="366" y="448" fill="#744210" font-size="14">• 即使被诱导也调不了任何接口</text>
+
+    <line x1="201" y1="470" x2="201" y2="514" stroke="#2b6cb0" stroke-width="2.2" marker-end="url(#arrB)"/>
+    <line x1="471" y1="470" x2="471" y2="514" stroke="#2f855a" stroke-width="2.2" marker-end="url(#arrG)"/>
+
+    <!-- Deterministic Runtime Combiner -->
+    <rect x="78" y="518" width="516" height="122" rx="14" fill="#ffffff" stroke="#38a169" stroke-width="1.8"/>
+    <text x="100" y="550" fill="#22543d" font-size="17" font-weight="700">外层确定性编排代码（Deterministic Runtime）</text>
+    <text x="100" y="578" fill="#2f855a" font-size="14.5">• 将锁定后的执行计划与受 Schema 约束的数据变量安全组装</text>
+    <text x="100" y="604" fill="#2f855a" font-size="14.5">• 外部文本只能填充“数据槽位”，无法改写允许调用的工具列表</text>
+    <text x="100" y="628" fill="#526f60" font-size="13.5">注：读写与规划解耦，大幅压缩间接注入触发越权写操作的路径</text>
+
+    <!-- RIGHT PANEL: MCP Identity Propagation & Ownership Check -->
+    <rect x="660" y="122" width="568" height="546" rx="20" fill="#fff8f1" stroke="#f6ad55" stroke-width="1.5"/>
+    <text x="686" y="160" fill="#c05621" font-size="15" font-weight="700">MECHANISM B · LAYER 03</text>
+    <text x="686" y="190" fill="#652b0e" font-size="22" font-weight="700">身份硬透传与归属校验（Tool Gateway）</text>
+
+    <!-- Left input: LLM Proposal (untrusted) -->
+    <rect x="686" y="216" width="248" height="106" rx="12" fill="#fff5f5" stroke="#fc8181" stroke-width="1.5"/>
+    <text x="702" y="244" fill="#c53030" font-size="15.5" font-weight="700">LLM 工具调用提案（不可信）</text>
+    <text x="702" y="269" fill="#742a2a" font-size="12.5" font-family="Menlo, Consolas, monospace">tool: query_order_detail</text>
+    <text x="702" y="290" fill="#742a2a" font-size="12.5" font-family="Menlo, Consolas, monospace">orderId: "ORD-20260001"</text>
+    <text x="702" y="311" fill="#c53030" font-size="12.5">× 若夹带 userId=admin 直接忽略</text>
+
+    <!-- Right input: Verified Auth Context (trusted) -->
+    <rect x="954" y="216" width="248" height="106" rx="12" fill="#f0fff4" stroke="#68d391" stroke-width="1.5"/>
+    <text x="970" y="244" fill="#22543d" font-size="15.5" font-weight="700">外层鉴权上下文（可信源）</text>
+    <text x="970" y="269" fill="#276749" font-size="12.5" font-family="Menlo, Consolas, monospace">MCP Header / RuntimeCtx</text>
+    <text x="970" y="290" fill="#276749" font-size="12.5" font-family="Menlo, Consolas, monospace">userId="u_8421", tenant="t_9"</text>
+    <text x="970" y="311" fill="#2f855a" font-size="12.5">✓ 由网关验签 Token 隐式透传</text>
+
+    <line x1="810" y1="322" x2="810" y2="362" stroke="#c53030" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrR)"/>
+    <line x1="1078" y1="322" x2="1078" y2="362" stroke="#2f855a" stroke-width="2.2" marker-end="url(#arrG)"/>
+
+    <!-- Tool Gateway Deterministic Guard -->
+    <rect x="686" y="366" width="516" height="134" rx="14" fill="#ffffff" stroke="#dd6b20" stroke-width="2"/>
+    <text x="704" y="398" fill="#7b341e" font-size="18" font-weight="700">确定性 Tool Gateway（代码硬校验）</text>
+    <text x="704" y="426" fill="#4a5568" font-size="14">1. 工具白名单检查：核验工具是否在当前角色裁剪后的允许列表内</text>
+    <text x="704" y="451" fill="#4a5568" font-size="14">2. Schema 强校验：核验格式并禁用未声明字段（additionalProperties: false）</text>
+    <text x="704" y="476" fill="#4a5568" font-size="14">3. 资源归属核验：确认 orderId 真实归属 tenant="t_9" 且 userId="u_8421"</text>
+
+    <!-- Two Branches below Tool Gateway -->
+    <line x1="814" y1="500" x2="814" y2="540" stroke="#2f855a" stroke-width="2.2" marker-end="url(#arrG)"/>
+    <line x1="1074" y1="500" x2="1074" y2="540" stroke="#dd6b20" stroke-width="2.2" marker-end="url(#arrR)"/>
+
+    <!-- Read-only / Safe -->
+    <rect x="686" y="544" width="246" height="96" rx="12" fill="#f0fff4" stroke="#48bb78" stroke-width="1.6"/>
+    <text x="704" y="574" fill="#22543d" font-size="16" font-weight="700">只读 / 低风险放行</text>
+    <text x="704" y="600" fill="#276749" font-size="14">带可信上下文执行下游查询</text>
+    <text x="704" y="622" fill="#2f855a" font-size="13.5">越权/归属不符 → 默认拒绝</text>
+
+    <!-- High-risk Write -> HITL -->
+    <rect x="954" y="544" width="248" height="96" rx="12" fill="#fff5f5" stroke="#e53e3e" stroke-width="1.6"/>
+    <text x="972" y="574" fill="#9b2c2c" font-size="16" font-weight="700">高危写操作 → 强制 HITL</text>
+    <text x="972" y="600" fill="#742a2a" font-size="14">资金 / 删改 / 外发消息挂起</text>
+    <text x="972" y="622" fill="#c53030" font-size="13.5">展示参数快照 · 人工二次确认</text>
+  </g>
+</svg>
