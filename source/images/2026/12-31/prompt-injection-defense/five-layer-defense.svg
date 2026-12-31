@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="980" viewBox="0 0 1280 980" role="img" aria-labelledby="title desc">
+  <title id="title">智能体 Prompt 注入五层纵深防御架构</title>
+  <desc id="desc">展示基于零信任假设的五层纵深防御体系，清晰呈现直接注入与绕过入口护栏的间接注入攻击路径，以及从输入护栏、指令数据隔离、工具权限硬控、沙箱防外带到输出 DLP 与审计红队的完整闭环。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbfdff"/>
+      <stop offset="100%" stop-color="#eef4fb"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2c7a7b"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="980" rx="26" fill="url(#bg)"/>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <!-- Title -->
+    <text x="56" y="66" fill="#17324d" font-size="34" font-weight="700">智能体 Prompt 注入：五层纵深防御架构</text>
+    <text x="56" y="104" fill="#5a7590" font-size="19">零信任原则：假设模型随时可能被直接或间接注入劫持，通过五层确定性工程防线锁死破坏半径。</text>
+
+    <!-- Legend -->
+    <g transform="translate(56, 124)">
+      <line x1="0" y1="12" x2="34" y2="12" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+      <text x="44" y="17" fill="#3a5570" font-size="14">主请求与受控执行流</text>
+      <line x1="210" y1="12" x2="244" y2="12" stroke="#c53030" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowRed)"/>
+      <text x="254" y="17" fill="#9b2c2c" font-size="14">不可信数据 / 注入威胁入口</text>
+      <line x1="466" y1="12" x2="500" y2="12" stroke="#2c7a7b" stroke-width="2.5" stroke-dasharray="3 3" marker-end="url(#arrowTeal)"/>
+      <text x="510" y="17" fill="#285e61" font-size="14">全链路审计与红队回归闭环</text>
+    </g>
+
+    <!-- Direct Injection Input (Top Left above Layer 1) -->
+    <rect x="56" y="164" width="856" height="72" rx="14" fill="#fff5f5" stroke="#feb2b2" stroke-width="1.5"/>
+    <text x="80" y="194" fill="#9b2c2c" font-size="17" font-weight="700">直接注入入口（Direct Injection）</text>
+    <text x="80" y="220" fill="#744242" font-size="15">用户输入显性越狱模板、Base64 / Unicode 隐藏字符混淆、套取 System Prompt 与越权指令</text>
+
+    <line x1="484" y1="236" x2="484" y2="274" stroke="#c53030" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowRed)"/>
+
+    <!-- Indirect Injection Input (Right Side beside L1-L2, visually showing it bypasses L1 into L2!) -->
+    <rect x="960" y="278" width="264" height="220" rx="18" fill="#fff5f5" stroke="#fc8181" stroke-width="1.6"/>
+    <text x="982" y="312" fill="#c53030" font-size="13.5" font-weight="700">BYPASSES L1 · 高危侧向入口</text>
+    <text x="982" y="342" fill="#9b2c2c" font-size="20" font-weight="700">间接注入入口</text>
+    <text x="982" y="366" fill="#9b2c2c" font-size="14" font-weight="600">Indirect Injection / 代理人混淆</text>
+    <text x="982" y="396" fill="#744242" font-size="14.5">• RAG 知识库文档片段</text>
+    <text x="982" y="420" fill="#744242" font-size="14.5">• 外部网页与邮件正文</text>
+    <text x="982" y="444" fill="#744242" font-size="14.5">• 工单备注与用户评论</text>
+    <text x="982" y="468" fill="#744242" font-size="14.5">• 第三方 MCP 返回 JSON</text>
+
+    <!-- Straight horizontal red arrow from Indirect Injection directly into Layer 2 -->
+    <line x1="960" y1="448" x2="916" y2="448" stroke="#c53030" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowRed)"/>
+
+    <!-- Left-Main Stack: 5 Defense Layers (x=56..912) -->
+    <!-- Layer 1 -->
+    <rect x="56" y="278" width="856" height="92" rx="16" fill="#edf5ff" stroke="#63a4e8" stroke-width="1.5"/>
+    <rect x="74" y="294" width="96" height="60" rx="12" fill="#2b6cb0"/>
+    <text x="122" y="321" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">LAYER 01</text>
+    <text x="122" y="343" text-anchor="middle" fill="#dbeafe" font-size="13">入口首筛</text>
+    <text x="190" y="314" fill="#173859" font-size="20" font-weight="700">输入侧护栏（Input Guardrails）</text>
+    <text x="190" y="342" fill="#46637f" font-size="15">正则/编码归一化（Base64、零宽 Unicode）+ 轻量安全分类模型（Llama Guard / Prompt Guard）</text>
+    <text x="190" y="362" fill="#647f99" font-size="13.5">定位：低成本挡掉大部分显性攻击，存在绕过与误杀，不作为兜底防线</text>
+
+    <line x1="484" y1="370" x2="484" y2="394" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+    <!-- Layer 2 -->
+    <rect x="56" y="398" width="856" height="100" rx="16" fill="#eef9f6" stroke="#4db6ac" stroke-width="1.5"/>
+    <rect x="74" y="416" width="96" height="64" rx="12" fill="#237a70"/>
+    <text x="122" y="445" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">LAYER 02</text>
+    <text x="122" y="467" text-anchor="middle" fill="#d1fae5" font-size="13">防间接注入</text>
+    <text x="190" y="432" fill="#14443f" font-size="20" font-weight="700">指令与数据强隔离（随机边界标签 + 控制流/数据流分离）</text>
+    <text x="190" y="460" fill="#3a635e" font-size="15">区分 system / user / tool 通道；外部文本以动态随机标签 &lt;untrusted_data_9f3a&gt; 包裹声明仅为数据</text>
+    <text x="190" y="483" fill="#3a635e" font-size="15">高敏场景先按可信意图锁定工具白名单，阅读外部脏文本的环节回收全部工具权限、仅输出受控变量</text>
+
+    <line x1="484" y1="498" x2="484" y2="522" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+    <!-- Layer 3 (Core Highlighted) -->
+    <rect x="56" y="526" width="856" height="118" rx="16" fill="#fff7ed" stroke="#dd6b20" stroke-width="2.2"/>
+    <rect x="74" y="544" width="96" height="82" rx="12" fill="#c05621"/>
+    <text x="122" y="574" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">LAYER 03</text>
+    <text x="122" y="596" text-anchor="middle" fill="#feebc8" font-size="13" font-weight="700">最核心防线</text>
+    <text x="122" y="616" text-anchor="middle" fill="#feebc8" font-size="12">确定性硬控</text>
+    <text x="190" y="558" fill="#652b0e" font-size="20" font-weight="700">工具与权限硬隔离（切断「模型被骗」与「真实事故」）</text>
+    <text x="190" y="586" fill="#744210" font-size="14.5">1. 最小权限动态裁剪：按角色与场景前置过滤 MCP 工具，无权工具连 Schema 都不暴露给模型</text>
+    <text x="190" y="609" fill="#744210" font-size="14.5">2. 身份硬透传：userId / tenantId 由外层通过 RuntimeContext / MCP Header 透传，禁 LLM 填写</text>
+    <text x="190" y="632" fill="#744210" font-size="14.5">3. 参数归属校验 + HITL：确定性代码核验资源归属（防 IDOR），资金/删改/外发强制人工确认</text>
+
+    <line x1="484" y1="644" x2="484" y2="668" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+    <!-- Layer 4 -->
+    <rect x="56" y="672" width="856" height="100" rx="16" fill="#f3f0ff" stroke="#805ad5" stroke-width="1.5"/>
+    <rect x="74" y="690" width="96" height="64" rx="12" fill="#6b46c1"/>
+    <text x="122" y="719" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">LAYER 04</text>
+    <text x="122" y="741" text-anchor="middle" fill="#e9d8fd" font-size="13">隔离防外带</text>
+    <text x="190" y="706" fill="#322659" font-size="20" font-weight="700">执行环境沙箱 + 断网防外带（防 RCE 与隐蔽窃密）</text>
+    <text x="190" y="734" fill="#553c9a" font-size="15">即用即毁隔离沙箱（E2B / Firecracker MicroVM / 受限容器）：目录隔离、只读挂载、资源与超时硬限</text>
+    <text x="190" y="757" fill="#553c9a" font-size="15">Egress 默认禁公网出向（仅白名单代理），前端 CSP 与渲染层拦截未知外部域名的 Markdown 图片外带</text>
+
+    <line x1="484" y1="772" x2="484" y2="796" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+    <!-- Layer 5 -->
+    <rect x="56" y="800" width="856" height="96" rx="16" fill="#edf2f7" stroke="#4a5568" stroke-width="1.5"/>
+    <rect x="74" y="818" width="96" height="60" rx="12" fill="#2d3748"/>
+    <text x="122" y="845" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">LAYER 05</text>
+    <text x="122" y="867" text-anchor="middle" fill="#e2e8f0" font-size="13">出口兜底</text>
+    <text x="190" y="834" fill="#1a202c" font-size="20" font-weight="700">输出侧 DLP 脱敏 + 审计追踪与红队回归</text>
+    <text x="190" y="862" fill="#4a5568" font-size="15">出口扫描拦截 System Prompt 泄露、AK/SK 密钥、PII 敏感信息与可疑外链，合格后再向前端交付</text>
+    <text x="190" y="883" fill="#4a5568" font-size="14.5">所有拦截告警与工具执行轨迹汇入右侧审计与 CI/CD 红队评测闭环</text>
+
+    <!-- Right Bottom Panel: Observability & Red Teaming (aligned cleanly with L3..L5) -->
+    <rect x="960" y="526" width="264" height="370" rx="18" fill="#f0fdfa" stroke="#319795" stroke-width="1.6"/>
+    <text x="982" y="556" fill="#234e52" font-size="13" font-weight="700">OBSERVABILITY · 覆盖 L1–L5</text>
+    <text x="982" y="584" fill="#1d4044" font-size="20" font-weight="700">审计与红队闭环</text>
+
+    <rect x="978" y="600" width="228" height="128" rx="12" fill="#ffffff" stroke="#b2f5ea"/>
+    <text x="994" y="628" fill="#234e52" font-size="16" font-weight="700">Langfuse 全链路观测</text>
+    <text x="994" y="654" fill="#4a6b6e" font-size="14">• 统一 TraceId 串联全链路</text>
+    <text x="994" y="676" fill="#4a6b6e" font-size="14">• 记录 Prompt 与 Tool 轨迹</text>
+    <text x="994" y="698" fill="#4a6b6e" font-size="14">• 留存护栏命中与 HITL 审批</text>
+    <text x="994" y="718" fill="#4a6b6e" font-size="14">• 异常行为实时告警与回溯</text>
+
+    <rect x="978" y="742" width="228" height="132" rx="12" fill="#ffffff" stroke="#b2f5ea"/>
+    <text x="994" y="770" fill="#234e52" font-size="16" font-weight="700">CI/CD 红队对抗评测</text>
+    <text x="994" y="796" fill="#4a6b6e" font-size="14">• 越狱/混淆/间接注入样本集</text>
+    <text x="994" y="818" fill="#4a6b6e" font-size="14">• 改 Prompt / 换模型自动回归</text>
+    <text x="994" y="840" fill="#4a6b6e" font-size="14">• 量化追踪漏报率与误杀率</text>
+    <text x="994" y="862" fill="#4a6b6e" font-size="14">• 阻断防线退化的版本上线</text>
+
+    <!-- Straight non-crossing horizontal connectors -->
+    <line x1="912" y1="585" x2="956" y2="585" stroke="#2c7a7b" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arrowTeal)"/>
+    <line x1="912" y1="722" x2="956" y2="722" stroke="#2c7a7b" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arrowTeal)"/>
+    <line x1="912" y1="848" x2="956" y2="848" stroke="#2c7a7b" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arrowTeal)"/>
+
+    <!-- Footer takeaway -->
+    <rect x="56" y="916" width="1168" height="44" rx="12" fill="#e2ecf7" stroke="#c3d7eb"/>
+    <text x="640" y="944" text-anchor="middle" fill="#1e3a5f" font-size="17" font-weight="600">设计底线：模型输出只是不可信提案；身份归属、工具放行、网络出向与敏感数据交付均由确定性代码裁决。</text>
+  </g>
+</svg>
